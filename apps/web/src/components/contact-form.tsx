@@ -7,9 +7,14 @@ import { siteConfig } from "@/config/site";
 type FieldErrors = Partial<Record<keyof ContactFormValues, string>>;
 type FormStatus = "idle" | "submitting" | "success" | "error" | "unavailable";
 
+export type ContactServiceOption = {
+  id: string;
+  name: string;
+};
+
 const contactEndpoint = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/$/, "");
 
-export function ContactForm() {
+export function ContactForm({ services = [] }: { services?: ContactServiceOption[] }) {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<FormStatus>("idle");
 
@@ -21,6 +26,8 @@ export function ContactForm() {
     const values = {
       name: String(formData.get("name") ?? ""),
       email: String(formData.get("email") ?? ""),
+      phone: String(formData.get("phone") ?? ""),
+      service: String(formData.get("service") ?? ""),
       subject: String(formData.get("subject") ?? ""),
       message: String(formData.get("message") ?? ""),
     };
@@ -79,7 +86,7 @@ export function ContactForm() {
       noValidate
     >
       <div className="form-field">
-        <label htmlFor="name">Your name</label>
+        <label htmlFor="name">Your name *</label>
         <input
           aria-describedby={errorFor("name")}
           aria-invalid={Boolean(errors.name)}
@@ -94,7 +101,7 @@ export function ContactForm() {
       </div>
 
       <div className="form-field">
-        <label htmlFor="email">Email address</label>
+        <label htmlFor="email">Email address *</label>
         <input
           aria-describedby={errorFor("email")}
           aria-invalid={Boolean(errors.email)}
@@ -110,7 +117,41 @@ export function ContactForm() {
       </div>
 
       <div className="form-field">
-        <label htmlFor="subject">Subject</label>
+        <label htmlFor="phone">Phone number <span className="field-optional">(optional)</span></label>
+        <input
+          aria-describedby={errorFor("phone")}
+          aria-invalid={Boolean(errors.phone)}
+          autoComplete="tel"
+          id="phone"
+          maxLength={32}
+          name="phone"
+          placeholder="+91 98765 43210"
+          type="tel"
+        />
+        {errors.phone ? <p className="field-error" id="phone-error">{errors.phone}</p> : null}
+      </div>
+
+      <div className="form-field">
+        <label htmlFor="service">Service needed <span className="field-optional">(optional)</span></label>
+        <select
+          aria-describedby={errorFor("service")}
+          aria-invalid={Boolean(errors.service)}
+          defaultValue=""
+          id="service"
+          name="service"
+        >
+          <option value="">Select a service (optional)</option>
+          {services.map((service) => (
+            <option key={service.id} value={service.name}>
+              {service.name}
+            </option>
+          ))}
+        </select>
+        {errors.service ? <p className="field-error" id="service-error">{errors.service}</p> : null}
+      </div>
+
+      <div className="form-field">
+        <label htmlFor="subject">Subject *</label>
         <input
           aria-describedby={errorFor("subject")}
           aria-invalid={Boolean(errors.subject)}
@@ -124,7 +165,7 @@ export function ContactForm() {
       </div>
 
       <div className="form-field">
-        <label htmlFor="message">Message</label>
+        <label htmlFor="message">Message *</label>
         <textarea
           aria-describedby={errorFor("message")}
           aria-invalid={Boolean(errors.message)}

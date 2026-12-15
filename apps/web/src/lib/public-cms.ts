@@ -195,7 +195,8 @@ export function sectionByKey(page: CmsPage | null, key: string): Record<string, 
 
 export function publicNavigation(bundle: PublicSiteBundle, currentPath: "header" | "footer") {
   const managed = bundle.navigation[currentPath];
-  return managed.length ? managed : navigationItems;
+  const source = managed.length ? managed : navigationItems;
+  return source.filter((item) => item.href.replace(/\/$/, "") !== "/portfolio");
 }
 
 export function safeCmsHref(value: unknown): string | null {

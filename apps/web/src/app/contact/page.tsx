@@ -4,7 +4,7 @@ import { ContactForm } from "@/components/contact-form";
 import { PageIntro } from "@/components/page-intro";
 import { PageFeaturedImage } from "@/components/page-featured-image";
 import { siteConfig } from "@/config/site";
-import { cmsRobots, publicPageCopy, getPublicPage } from "@/lib/public-cms";
+import { cmsRobots, fallbackServices, getPublicPage, getPublicServices, publicPageCopy } from "@/lib/public-cms";
 
 export const revalidate = 60;
 
@@ -14,8 +14,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ContactPage() {
-  const page = await getPublicPage("contact");
+  const [page, cmsServices] = await Promise.all([getPublicPage("contact"), getPublicServices()]);
   const copy = publicPageCopy("contact", page);
+  const serviceOptions = (cmsServices.length ? cmsServices : fallbackServices()).map((service) => ({
+    id: service.id,
+    name: "name" in service ? service.name : service.title,
+  }));
 
   return (
     <>
@@ -40,9 +44,9 @@ export default async function ContactPage() {
           <div className="contact-form-panel">
             <div className="form-panel-heading">
               <h2>Send an inquiry</h2>
-              <p>All fields are required.</p>
+              <p>Fields marked with * are required. Phone number and service selection are optional.</p>
             </div>
-            <ContactForm />
+            <ContactForm services={serviceOptions} />
           </div>
         </div>
       </section>

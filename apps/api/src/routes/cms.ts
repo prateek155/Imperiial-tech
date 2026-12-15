@@ -1001,6 +1001,8 @@ cmsRoutes.delete("/inquiries/:id", requireAdmin, auditAdminRequest, requirePermi
 const contactSchema = z.object({
   name: z.string().trim().min(1).max(100),
   email: z.string().trim().email().max(254),
+  phone: z.string().trim().max(32).refine((value) => !value || /^[0-9+\-\s()]{6,32}$/.test(value), "Enter a valid phone number.").optional().default(""),
+  service: z.string().trim().max(160).optional().default(""),
   subject: z.string().trim().min(1).max(160),
   message: z.string().trim().min(1).max(5000),
 }).strict();
@@ -1024,7 +1026,19 @@ publicCmsRoutes.post("/contact", async (context) => {
       gt(contactSubmissions.createdAt, new Date(Date.now() - 15 * 60 * 1000)),
     ));
     if (Number(recent[0]?.value ?? 0) >= 5) return jsonError(context, "RATE_LIMITED", "Too many messages were sent from this connection. Try again later.", 429);
-    const [created] = await database.insert(contactSubmissions).values({ ...parsed.data, ipHash }).returning({ id: contactSubmissions.id });
+    const contactMetaLines: string[] = [];
+    if (parsed.data.service) contactMetaLines.push(`Requested service: ${parsed.data.service}`);
+    if (parsed.data.phone) contactMetaLines.push(`Phone: ${parsed.data.phone}`);
+    const storedMessage = contactMetaLines.length
+      ? `${contactMetaLines.join("\n")}\n\n${parsed.data.message}`
+      : parsed.data.message;
+    const [created] = await database.insert(contactSubmissions).values({
+      name: parsed.data.name,
+      email: parsed.data.email,
+      subject: parsed.data.subject,
+      message: storedMessage,
+      ipHash,
+    }).returning({ id: contactSubmissions.id });
     if (created?.id) {
       const submissionReference = `INQ-${created.id.slice(0, 8).toUpperCase()}`;
       const siteOrigin = context.env.PUBLIC_WEB_ORIGIN || context.env.ADMIN_WEB_ORIGIN || "https://imperiial.tech";
@@ -1248,21 +1262,19 @@ publicCmsRoutes.get("/public/seo/sitemap", async (context) => {
     const database = getDatabase(context.env);
     const seoSettings = await getSetting(database, "seo");
     if (seoSettings?.publishedValue.sitemapEnabled === false) return context.json({ success: true as const, data: [] });
-    const [pages, posts, publicServices, publicProducts, portfolio] = await Promise.all([
+    const [pages, posts, publicServices, publicProducts] = await Promise.all([
       database.select({ id: websitePages.id, slug: websitePages.slug, updatedAt: websitePages.updatedAt }).from(websitePages).where(and(eq(websitePages.status, "PUBLISHED"), isNull(websitePages.deletedAt))),
       database.select({ id: blogPosts.id, slug: blogPosts.slug, updatedAt: blogPosts.updatedAt }).from(blogPosts).where(and(eq(blogPosts.status, "PUBLISHED"), isNull(blogPosts.deletedAt))),
       database.select({ id: services.id, slug: services.slug, updatedAt: services.updatedAt }).from(services).where(and(eq(services.status, "PUBLISHED"), isNull(services.deletedAt))),
       database.select({ id: products.id, slug: products.slug, updatedAt: products.updatedAt }).from(products).where(and(eq(products.status, "PUBLISHED"), isNull(products.deletedAt))),
-      database.select({ id: portfolioProjects.id, slug: portfolioProjects.slug, updatedAt: portfolioProjects.updatedAt }).from(portfolioProjects).where(and(eq(portfolioProjects.status, "PUBLISHED"), isNull(portfolioProjects.deletedAt))),
     ]);
     const noIndex = await database.select({ resourceType: seoMetadata.resourceType, resourceId: seoMetadata.resourceId }).from(seoMetadata)
       .where(and(or(eq(seoMetadata.robots, "noindex,follow"), eq(seoMetadata.robots, "noindex,nofollow")), isNull(seoMetadata.deletedAt)));
     const noIndexSet = new Set(noIndex.map((entry) => `${entry.resourceType}:${entry.resourceId}`));
     return context.json({ success: true as const, data: [
-      ...pages.filter((page) => !noIndexSet.has(`page:${page.id}`)).map((page) => ({ path: toPublicContentPath("pages", page.slug), updatedAt: page.updatedAt })),
+      ...pages.filter((page) => page.slug !== "portfolio" && !noIndexSet.has(`page:${page.id}`)).map((page) => ({ path: toPublicContentPath("pages", page.slug), updatedAt: page.updatedAt })),
       ...publicServices.filter((item) => !noIndexSet.has(`service:${item.id}`)).map((item) => ({ path: toPublicContentPath("services", item.slug), updatedAt: item.updatedAt })),
       ...publicProducts.filter((item) => !noIndexSet.has(`product:${item.id}`)).map((item) => ({ path: toPublicContentPath("products", item.slug), updatedAt: item.updatedAt })),
-      ...portfolio.filter((item) => !noIndexSet.has(`portfolio:${item.id}`)).map((item) => ({ path: toPublicContentPath("portfolio", item.slug), updatedAt: item.updatedAt })),
       ...posts.filter((post) => !noIndexSet.has(`blog:${post.id}`)).map((post) => ({ path: toPublicContentPath("blog", post.slug), updatedAt: post.updatedAt })),
     ] });
   } catch {

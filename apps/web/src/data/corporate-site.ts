@@ -74,7 +74,6 @@ export const navigationItems: NavigationItem[] = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Products", href: "/products" },
-  { label: "Portfolio", href: "/portfolio" },
   { label: "Startup Hub", href: "/startup-hub" },
   { label: "Contact", href: "/contact" },
 ];
@@ -272,7 +271,6 @@ export const corporateRoutes = [
   { path: "/about", priority: 0.7, changeFrequency: "yearly" as const },
   { path: "/services", priority: 0.8, changeFrequency: "monthly" as const },
   { path: "/products", priority: 0.7, changeFrequency: "monthly" as const },
-  { path: "/portfolio", priority: 0.6, changeFrequency: "monthly" as const },
   { path: "/contact", priority: 0.7, changeFrequency: "yearly" as const },
   { path: "/startup-hub", priority: 0.5, changeFrequency: "monthly" as const },
 ];

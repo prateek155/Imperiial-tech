@@ -69,6 +69,12 @@ export function SiteHeader({
     };
   }, []);
 
+  useEffect(() => {
+    if (typeof window !== "undefined" && !window.location.hash) {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+  }, [pathname]);
+
   if (pathname.startsWith("/admin")) return null;
 
   function cancelScheduledClose() {
@@ -102,6 +108,14 @@ export function SiteHeader({
   const secondaryServices = services.slice(serviceMidpoint);
   const spotlightProduct = products[0];
 
+  function handleTopLinkClick(href: string, event: React.MouseEvent<HTMLAnchorElement>) {
+    closeAll();
+    if (href === "/" && pathname === "/") {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
   return (
     <header
       className="site-header"
@@ -113,7 +127,7 @@ export function SiteHeader({
           className="brand"
           href="/"
           aria-label="Imperiial.tech homepage"
-          onClick={closeAll}
+          onClick={(event) => handleTopLinkClick("/", event)}
         >
           <BrandMark />
           <span className="brand-name">imperiial<span>.tech</span></span>
@@ -159,7 +173,7 @@ export function SiteHeader({
                 rel={openInNewTab ? "noreferrer noopener" : undefined}
                 target={openInNewTab ? "_blank" : undefined}
                 onMouseEnter={() => setOpenDropdown(null)}
-                onClick={closeAll}
+                onClick={(event) => handleTopLinkClick(item.href, event)}
               >
                 {item.label}
               </Link>
@@ -218,8 +232,8 @@ export function SiteHeader({
                   </Link>
                 ))}
               </div>
-              <Link className="nav-mega-footer-link" href="/portfolio" onClick={closeAll}>
-                VIEW PORTFOLIO <ArrowRight aria-hidden="true" size={14} />
+              <Link className="nav-mega-footer-link" href="/contact" onClick={closeAll}>
+                START A PROJECT <ArrowRight aria-hidden="true" size={14} />
               </Link>
             </div>
 
@@ -429,7 +443,7 @@ export function SiteHeader({
               key={item.href}
               rel={openInNewTab ? "noreferrer noopener" : undefined}
               target={openInNewTab ? "_blank" : undefined}
-              onClick={closeAll}
+              onClick={(event) => handleTopLinkClick(item.href, event)}
             >
               {item.label}
               <ArrowUpRight aria-hidden="true" size={16} />
