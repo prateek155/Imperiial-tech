@@ -1,0 +1,20 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "imperiial-web",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-13",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  // Production custom domain routing pairs with imperiial-api under imperiial.tech/api/*:
+  // "routes": [{ "pattern": "imperiial.tech/*", "zone_name": "imperiial.tech" }],
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://imperiial.tech",
+    "NEXT_PUBLIC_API_BASE_URL": "https://imperiial.tech/api/v1"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

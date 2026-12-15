@@ -1,0 +1,21 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "imperiial-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-13",
+  "observability": {
+    "enabled": true
+  },
+  // Same-site Cloudflare production routing keeps __Host- session cookies first-party:
+  // "routes": [{ "pattern": "imperiial.tech/api/*", "zone_name": "imperiial.tech" }],
+  // Configure Worker environment variables & secrets in Cloudflare dashboard or via wrangler secret:
+  // Non-secret vars: ADMIN_WEB_ORIGIN="https://imperiial.tech", PUBLIC_WEB_ORIGIN="https://imperiial.tech", FIREBASE_PROJECT_ID="..."
+  // Secrets (never commit): DATABASE_URL, R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET_NAME, R2_PUBLIC_BASE_URL
+  // Distributed authentication rate limiter (choose KV namespace or Cloudflare Rate Limiting binding):
+  // "kv_namespaces": [{ "binding": "RATE_LIMIT_KV", "id": "<REPLACE_WITH_KV_NAMESPACE_ID>" }]
+  // "ratelimits": [{ "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }]
+  "vars": {
+    "ADMIN_WEB_ORIGIN": "https://imperiial.tech",
+    "PUBLIC_WEB_ORIGIN": "https://imperiial.tech"
+  }
+}

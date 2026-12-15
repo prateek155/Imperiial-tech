@@ -1,0 +1,30 @@
+# Local Hono API Worker environment (.dev.vars). Replace all examples with your own values.
+# Production secrets MUST be stored via `wrangler secret put` and never committed.
+DATABASE_URL=postgresql://USER:PASSWORD@HOST/DBNAME?sslmode=require
+FIREBASE_PROJECT_ID=your-firebase-project-id
+ADMIN_WEB_ORIGIN=http://localhost:3000
+PUBLIC_WEB_ORIGIN=http://localhost:3000
+
+# Optional Cloudflare R2 configuration. Upload, verification and deletion are
+# disabled with a clear API error until every value below is configured.
+# Store secrets via Wrangler in deployed environments.
+# R2_ACCOUNT_ID=your-cloudflare-account-id
+# R2_ACCESS_KEY_ID=your-r2-access-key-id
+# R2_SECRET_ACCESS_KEY=your-r2-secret-access-key
+# R2_BUCKET_NAME=imperiial-media
+# R2_PUBLIC_BASE_URL=https://media.imperiial.tech
+
+# Transactional Email (Resend REST API - backend Worker only, NEVER expose RESEND_API_KEY to browser)
+# Email sending stays disabled cleanly until EMAIL_ENABLED=true and RESEND_API_KEY is configured.
+EMAIL_ENABLED=false
+# RESEND_API_KEY=re_your_resend_api_key
+# RESEND_WEBHOOK_SECRET=whsec_your_resend_webhook_secret
+EMAIL_FROM_NAME=Imperiial.tech
+EMAIL_FROM_ADDRESS=noreply@imperiial.tech
+EMAIL_REPLY_TO=support@imperiial.tech
+# ADMIN_NOTIFICATION_EMAIL=admin@imperiial.tech
+
+# Production distributed rate-limit bindings (configured in wrangler.jsonc):
+# - RATE_LIMIT_KV (Cloudflare KV namespace binding for rolling IP windows)
+# - RATE_LIMITER (optional Cloudflare Worker Rate Limiting binding)
+# If neither binding is attached, auth rate limiting fails open safely with a warning log.

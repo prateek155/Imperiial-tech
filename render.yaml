@@ -1,0 +1,45 @@
+services:
+  - type: web
+    name: imperiial-api
+    runtime: node
+    plan: free
+    buildCommand: pnpm install --frozen-lockfile --prod=false && pnpm --filter @imperiial/api build:node
+    startCommand: pnpm --filter @imperiial/api start:node
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: DATABASE_URL
+        sync: false
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+      - key: ADMIN_WEB_ORIGIN
+        value: https://imperiial.tech
+      - key: PUBLIC_WEB_ORIGIN
+        value: https://imperiial.tech
+      - key: CROSS_SITE_COOKIES
+        value: "true"
+      - key: EMAIL_ENABLED
+        value: "false"
+      - key: EMAIL_FROM_NAME
+        value: Imperiial.tech
+      - key: EMAIL_FROM_ADDRESS
+        value: noreply@imperiial.tech
+      - key: EMAIL_REPLY_TO
+        value: support@imperiial.tech
+      - key: ADMIN_NOTIFICATION_EMAIL
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_WEBHOOK_SECRET
+        sync: false
+      - key: R2_ACCOUNT_ID
+        sync: false
+      - key: R2_ACCESS_KEY_ID
+        sync: false
+      - key: R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: R2_BUCKET_NAME
+        sync: false
+      - key: R2_PUBLIC_BASE_URL
+        sync: false
