@@ -96,6 +96,61 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .mobile-nav-link { display: flex; align-items: center; justify-content: space-between; padding: 0.85rem 0.3rem; border-bottom: 1px solid var(--border); color: #c4cede; font-size: 0.94rem; }
 .mobile-nav-link svg { color: var(--cyan); }
 .mobile-nav-link.is-active { color: #fff; }
+.nav-dropdown-trigger-wrap { display: inline-flex; align-items: center; }
+.nav-dropdown-trigger { display: inline-flex; align-items: center; gap: 0.32rem; border: 0; background: transparent; cursor: pointer; font-family: inherit; }
+.nav-chevron { transition: transform 160ms ease; }
+.nav-chevron.is-open { transform: rotate(180deg); }
+.nav-mega-panel {
+  position: absolute; z-index: 40; top: 100%; right: 0; left: 0;
+  border-top: 1px solid rgb(36 49 72 / 70%);
+  border-bottom: 1px solid #243148;
+  background: rgb(11 18 32 / 97%);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 24px 64px rgb(0 0 0 / 52%);
+  padding-block: 1.85rem 2.1rem;
+  animation: navMegaFade 150ms ease-out;
+}
+@keyframes navMegaFade {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.nav-mega-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.15fr) minmax(0, 0.95fr); gap: 2.2rem; align-items: start; }
+.nav-mega-col { display: grid; gap: 0.95rem; }
+.nav-mega-heading { margin: 0; color: #7e92ad; font-size: 0.66rem; font-weight: 720; letter-spacing: 0.14em; text-transform: uppercase; }
+.nav-mega-list { display: grid; gap: 0.45rem; }
+.nav-mega-item {
+  display: grid; gap: 0.28rem; padding: 0.68rem 0.85rem;
+  border: 1px solid transparent; border-radius: 8px;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+.nav-mega-item:hover { border-color: rgb(57 123 255 / 32%); background: rgb(20 31 48 / 82%); }
+.nav-mega-item strong { color: #f5f7fc; font-size: 0.88rem; font-weight: 640; letter-spacing: -0.015em; }
+.nav-mega-item-title { display: inline-flex; align-items: center; gap: 0.35rem; }
+.nav-mega-item-title svg { color: var(--cyan); }
+.nav-mega-item span { display: -webkit-box; overflow: hidden; color: #9ba9bd; font-size: 0.76rem; line-height: 1.5; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.nav-mega-footer-link {
+  display: inline-flex; width: fit-content; align-items: center; gap: 0.4rem;
+  margin-top: 0.25rem; padding-left: 0.85rem;
+  color: var(--cyan); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+}
+.nav-mega-footer-link:hover { color: #fff; }
+.nav-mega-spotlight { padding-left: 1.4rem; border-left: 1px solid #243148; }
+.nav-mega-spotlight-list { display: grid; gap: 1.1rem; }
+.nav-mega-spotlight-card {
+  display: grid; gap: 0.45rem; padding: 1rem 1.05rem;
+  border: 1px solid #243148; border-radius: 8px; background: rgb(16 24 39 / 88%);
+}
+.nav-mega-spotlight-card strong { color: #f5f7fc; font-size: 0.88rem; font-weight: 630; }
+.nav-mega-spotlight-card p { margin: 0; color: #9ba9bd; font-size: 0.75rem; line-height: 1.55; }
+.nav-mega-spotlight-link { display: inline-flex; width: fit-content; align-items: center; gap: 0.35rem; margin-top: 0.2rem; color: #79b8ff; font-size: 0.76rem; font-weight: 620; }
+.nav-mega-spotlight-link:hover { color: var(--cyan); }
+.mobile-nav-group { border-bottom: 1px solid var(--border); }
+.mobile-nav-toggle { width: 100%; border: 0; border-bottom: 0; background: transparent; text-align: left; cursor: pointer; font-family: inherit; }
+.mobile-subnav { display: grid; gap: 0.35rem; padding: 0.15rem 0 0.85rem 0.65rem; }
+.mobile-subnav-link { display: grid; gap: 0.16rem; padding: 0.55rem 0.7rem; border-radius: 6px; background: rgb(20 31 48 / 55%); }
+.mobile-subnav-link strong { color: #f5f7fc; font-size: 0.84rem; font-weight: 600; }
+.mobile-subnav-link span { color: #9ba9bd; font-size: 0.73rem; line-height: 1.45; }
+.mobile-subnav-all { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.45rem 0.7rem 0.1rem; color: var(--cyan); font-size: 0.78rem; font-weight: 650; }
 
 /* Typography and links */
 .eyebrow { display: flex; align-items: center; gap: 0.62rem; margin-bottom: 1.25rem; color: #a7bad5; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; line-height: 1.5; text-transform: uppercase; }
@@ -416,7 +471,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 @media (max-width: 980px) {
-  .desktop-nav { display: none; }
+  .desktop-nav, .nav-mega-panel { display: none; }
   .menu-toggle { display: grid; }
   .mobile-nav:not([hidden]) { display: flex; flex-direction: column; }
   .hero-layout { grid-template-columns: minmax(0, 1fr) minmax(270px, 0.78fr); gap: 0.5rem; }

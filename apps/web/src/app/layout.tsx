@@ -4,7 +4,15 @@ import "./globals.css";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { siteConfig } from "@/config/site";
-import { fallbackProducts, fallbackServices, getPublicProducts, getPublicServices, getPublicSiteBundle, publicNavigation } from "@/lib/public-cms";
+import {
+  fallbackProducts,
+  fallbackServices,
+  getPublicProducts,
+  getPublicServices,
+  getPublicSiteBundle,
+  publicNavigation,
+  safeCmsHref,
+} from "@/lib/public-cms";
 
 export async function generateMetadata(): Promise<Metadata> {
   const bundle = await getPublicSiteBundle();
@@ -71,8 +79,53 @@ export default async function RootLayout({
   const footerColumns = Array.isArray(footer.columns)
     ? footer.columns.filter((column): column is { title: string; itemIds: string[] } => typeof column === "object" && column !== null && "title" in column && typeof column.title === "string" && "itemIds" in column && Array.isArray(column.itemIds) && column.itemIds.every((id: unknown) => typeof id === "string"))
     : [];
-  const serviceLinks = (cmsServices.length ? cmsServices : fallbackServices()).map((service) => ({ id: service.id, name: "name" in service ? service.name : service.title, slug: "slug" in service ? service.slug : service.id }));
-  const productLinks = (cmsProducts.length ? cmsProducts : fallbackProducts()).map((product) => ({
+  const fallbackServiceList = fallbackServices();
+  const fallbackProductList = fallbackProducts();
+
+  const headerServices = cmsServices.length
+    ? cmsServices.map((service) => ({
+        id: service.id,
+        name: service.name,
+        summary: service.summary,
+        href: `/services/${service.slug}`,
+      }))
+    : fallbackServiceList.map((service) => ({
+        id: service.id,
+        name: service.title,
+        summary: service.summary,
+        href: `/services#${service.id}`,
+      }));
+
+  const headerProducts = cmsProducts.length
+    ? cmsProducts.map((product) => {
+        const externalUrl = safeCmsHref(product.websiteUrl);
+        const isExternal = Boolean(externalUrl && externalUrl.startsWith("https://"));
+        return {
+          id: product.id,
+          name: product.name,
+          summary: product.tagline || product.summary,
+          category: product.category,
+          href: externalUrl ?? `/products/${product.slug}`,
+          external: isExternal,
+          ctaText: product.ctaText || (isExternal ? "Open product" : "View product"),
+        };
+      })
+    : fallbackProductList.map((product) => {
+        const externalUrl = safeCmsHref(product.websiteUrl);
+        const isExternal = Boolean(externalUrl && externalUrl.startsWith("https://"));
+        return {
+          id: product.id,
+          name: product.name,
+          summary: product.summary,
+          category: product.category,
+          href: externalUrl ?? `/products#${product.id}`,
+          external: isExternal,
+          ctaText: product.ctaText || "Explore product",
+        };
+      });
+
+  const serviceLinks = (cmsServices.length ? cmsServices : fallbackServiceList).map((service) => ({ id: service.id, name: "name" in service ? service.name : service.title, slug: "slug" in service ? service.slug : service.id }));
+  const productLinks = (cmsProducts.length ? cmsProducts : fallbackProductList).map((product) => ({
     id: product.id,
     name: product.name,
     slug: "slug" in product && typeof product.slug === "string" ? product.slug : product.id,
@@ -81,7 +134,11 @@ export default async function RootLayout({
     <html lang="en">
       <body>
         <a className="skip-link" href="#main-content">Skip to content</a>
-        <SiteHeader items={publicNavigation(bundle, "header")} />
+        <SiteHeader
+          items={publicNavigation(bundle, "header")}
+          services={headerServices}
+          products={headerProducts}
+        />
         <main id="main-content" tabIndex={-1}>{children}</main>
         <SiteFooter navigation={publicNavigation(bundle, "footer")} footerColumns={footerColumns} serviceLinks={serviceLinks} productLinks={productLinks} footerDescription={footerDescription} socialLinks={socialLinks} />
         <script
