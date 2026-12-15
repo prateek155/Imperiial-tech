@@ -1199,6 +1199,11 @@ a.admin-nav-item:hover { background: #121e2e; color: #e3ebf7; }
 .portal-plot-card.is-selected { border-color: #00d4ff; background: rgb(0 212 255 / 10%); }
 .portal-plot-card-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
 .portal-plot-card small { color: #9ba9bd; font-size: .68rem; }
+.portal-building-picker { margin-top: 1.25rem; padding-top: 1.1rem; border-top: 1px solid #243148; }
+.portal-picker-heading { display: grid; gap: .2rem; }
+.portal-picker-heading strong { color: #f5f7fc; font-size: .82rem; }
+.portal-picker-heading small, .portal-picker-empty { color: #9ba9bd; font-size: .72rem; }
+.portal-building-color { width: 12px; height: 12px; border-radius: 99px; border: 1px solid rgb(255 255 255 / 30%); flex: 0 0 auto; }
 .portal-status-timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem; margin: 1rem 0; }
 .portal-timeline-node { display: flex; align-items: center; gap: .45rem; padding: .7rem .85rem; border: 1px solid #243148; border-radius: 6px; background: #0c1422; color: #9ba9bd; font-size: .74rem; }
 .portal-timeline-node.is-done { border-color: #00d4ff; color: #f5f7fc; }

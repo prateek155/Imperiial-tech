@@ -89,12 +89,12 @@ export const STARTUP_CITY_INFRASTRUCTURE: StartupCityBuilding[] = STARTUP_CITY_D
 );
 
 const defaultAppearance: PublicCityAppearance = {
-  skyColor: "#08131f",
-  fogColor: "#08131f",
-  accentColor: "#34a7dc",
-  ambientIntensity: 0.72,
-  landmarkTitle: "IMPERIIAL STARTUP CITY",
-  welcomeBanner: "Live city infrastructure",
+  skyColor: "#14294a",
+  fogColor: "#193357",
+  accentColor: "#00d4ff",
+  ambientIntensity: 0.96,
+  landmarkTitle: "IMPERIIAL.TECH — STARTUP HUB CITY",
+  welcomeBanner: "A Virtual Business Metropolis — Click any district or startup building to explore",
 };
 
 function asTemplateKey(key: string): CityBuildingTemplate {

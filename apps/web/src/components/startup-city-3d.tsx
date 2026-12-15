@@ -100,8 +100,8 @@ function CameraRig({
       return;
     }
     if (!animating.current || !controls.current) return;
-    const focus = focusTarget ? new Vector3(...focusTarget) : new Vector3(0, 0, 0);
-    const cameraOffset = focusTarget ? new Vector3(27, 24, 34) : new Vector3(92, 76, 108);
+    const focus = focusTarget ? new Vector3(...focusTarget) : new Vector3(0, 2, -6);
+    const cameraOffset = focusTarget ? new Vector3(24, 21, 30) : new Vector3(0, 42, 98);
     const desiredPosition = focus.clone().add(cameraOffset);
     const easing = 1 - Math.exp(-4.2 * delta);
     controls.current.target.lerp(focus, easing);
@@ -115,6 +115,41 @@ function CameraRig({
   });
 
   return null;
+}
+
+function HorizonSkyline({ skyColor, fogColor }: { skyColor: string; fogColor: string }) {
+  const mountains = useMemo(
+    () =>
+      Array.from({ length: 24 }, (_, idx) => {
+        const angle = (idx / 24) * Math.PI * 2;
+        const radius = 148 + (idx % 3) * 18;
+        const height = 22 + (idx % 4) * 11;
+        return {
+          x: Math.cos(angle) * radius,
+          z: Math.sin(angle) * radius,
+          radius: 26 + (idx % 2) * 10,
+          height,
+        };
+      }),
+    [],
+  );
+
+  return (
+    <group>
+      {/* Distant Horizon Plain */}
+      <mesh position={[0, -1.2, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <circleGeometry args={[280, 48]} />
+        <meshBasicMaterial color={fogColor} />
+      </mesh>
+      {/* Twilight Sunset Mountain Silhouette Ring */}
+      {mountains.map((peak, idx) => (
+        <mesh key={idx} position={[peak.x, peak.height * 0.42, peak.z]}>
+          <coneGeometry args={[peak.radius, peak.height, 6]} />
+          <meshStandardMaterial color={skyColor} emissive="#2c4b75" emissiveIntensity={0.18} roughness={0.95} />
+        </mesh>
+      ))}
+    </group>
+  );
 }
 
 function StartupCityWorld({
@@ -136,23 +171,26 @@ function StartupCityWorld({
 
   return <>
     <color attach="background" args={[appearance.skyColor]} />
-    <fog attach="fog" args={[appearance.fogColor, 115, 245]} />
+    <fog attach="fog" args={[appearance.fogColor, 130, 320]} />
     <ambientLight intensity={appearance.ambientIntensity} />
-    <hemisphereLight args={["#b9e8f7", "#17232a", 1.05]} />
+    <hemisphereLight args={["#dbeeff", "#253b4d", 1.25]} />
     <directionalLight
       castShadow={!lowQuality}
-      intensity={2.2}
-      position={[-48, 88, 42]}
+      color="#fff2de"
+      intensity={2.6}
+      position={[-52, 88, 56]}
       shadow-bias={-0.00035}
-      shadow-camera-bottom={-82}
-      shadow-camera-far={220}
-      shadow-camera-left={-82}
-      shadow-camera-right={82}
-      shadow-camera-top={82}
+      shadow-camera-bottom={-88}
+      shadow-camera-far={240}
+      shadow-camera-left={-88}
+      shadow-camera-right={88}
+      shadow-camera-top={88}
       shadow-mapSize-height={lowQuality ? 512 : 1024}
       shadow-mapSize-width={lowQuality ? 512 : 1024}
     />
-    <pointLight color={appearance.accentColor} intensity={38} distance={70} position={[0, 13, 0]} />
+    <directionalLight color="#8cbcff" intensity={0.85} position={[68, 46, -54]} />
+    <pointLight color={appearance.accentColor} intensity={46} distance={85} position={[0, 12, 0]} />
+    <HorizonSkyline fogColor={appearance.fogColor} skyColor={appearance.skyColor} />
     <Suspense fallback={<LoadingCity />}>
       <StartupCityEnvironment
         appearance={appearance}
@@ -187,15 +225,15 @@ function StartupCityWorld({
       enablePan
       enableRotate
       enableZoom
-      maxDistance={165}
+      maxDistance={210}
       maxPolarAngle={Math.PI / 2.04}
-      minDistance={24}
+      minDistance={22}
       minPolarAngle={Math.PI / 8}
       onStart={() => { cancelledRef.current = true; }}
       ref={controls}
       rotateSpeed={0.62}
       screenSpacePanning
-      target={[0, 0, 0]}
+      target={[0, 2, -6]}
       zoomSpeed={0.7}
     />
     <CameraRig cancelledRef={cancelledRef} controls={controls} focusTarget={focusTarget} resetVersion={resetVersion} />
@@ -237,7 +275,7 @@ export function StartupCity3D(props: Props) {
       <div className="startup-city-canvas-heading"><span><i /> LIVE CITY SCENE</span><small>{detectedLowQuality ? "Performance mode" : "Interactive · 3D"}</small></div>
       <SceneErrorBoundary fallback={<WebGLFallback onFallback={props.onFallback} />}>
         <Canvas
-          camera={{ position: [92, 76, 108], fov: 36, near: 0.1, far: 260 }}
+          camera={{ position: [0, 44, 92], fov: 40, near: 0.1, far: 420 }}
           dpr={detectedLowQuality ? 1 : [1, 1.45]}
           fallback={<WebGLFallback onFallback={props.onFallback} />}
           gl={{ alpha: false, antialias: !detectedLowQuality, powerPreference: "low-power" }}

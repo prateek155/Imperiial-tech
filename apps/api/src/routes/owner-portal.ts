@@ -65,8 +65,15 @@ export const ownerStartupSchema = z.object({
 
 export const ownerPlotRequestSchema = z.object({
   plotId: uuidSchema,
+  templateId: nullableUuid,
   notes: z.string().trim().max(1500).default(""),
 }).strict();
+
+function extractRequestedTemplateId(notes: string | null | undefined): string | null {
+  if (!notes) return null;
+  const match = notes.match(/\[Building Template:[^|\]]+\|\s*([0-9a-f-]{36})\]/i);
+  return match?.[1] ?? null;
+}
 
 export const ownerBuildingSchema = z.object({
   nameboardText: z.string().trim().min(1).max(180),
@@ -431,7 +438,20 @@ export function createOwnerPortalRoutes(deps: OwnerPortalDeps = {}) {
             height: cityBuildingTemplates.height,
             floors: cityBuildingTemplates.floors,
             defaultColor: cityBuildingTemplates.defaultColor,
+            modelMediaId: cityBuildingTemplates.modelMediaId,
           }).from(cityBuildingTemplates).where(eq(cityBuildingTemplates.id, building.templateId)).limit(1)
+        : [];
+      const [templateModelAsset] = template?.modelMediaId
+        ? await database.select({ publicUrl: mediaAssets.publicUrl }).from(mediaAssets).where(eq(mediaAssets.id, template.modelMediaId)).limit(1)
+        : [];
+      const requestedTemplateId = extractRequestedTemplateId(startup.requestedPlotNotes);
+      const [requestedTemplate] = requestedTemplateId
+        ? await database.select({
+            id: cityBuildingTemplates.id,
+            name: cityBuildingTemplates.name,
+            key: cityBuildingTemplates.key,
+            category: cityBuildingTemplates.category,
+          }).from(cityBuildingTemplates).where(eq(cityBuildingTemplates.id, requestedTemplateId)).limit(1)
         : [];
 
       const [logoAsset] = startup.logoMediaId
@@ -446,6 +466,7 @@ export function createOwnerPortalRoutes(deps: OwnerPortalDeps = {}) {
         data: {
           startup: {
             ...startup,
+            requestedTemplateId,
             logoUrl: logoAsset?.publicUrl ?? null,
             coverUrl: coverAsset?.publicUrl ?? null,
           },
@@ -453,7 +474,8 @@ export function createOwnerPortalRoutes(deps: OwnerPortalDeps = {}) {
           district: district ?? null,
           road: road ?? null,
           building: building ?? null,
-          template: template ?? null,
+          template: template ? { ...template, modelUrl: templateModelAsset?.publicUrl ?? null } : null,
+          requestedTemplate: requestedTemplate ?? null,
         },
       });
     } catch {
@@ -647,6 +669,23 @@ export function createOwnerPortalRoutes(deps: OwnerPortalDeps = {}) {
         const [district] = await tx.select({ slug: cityDistricts.slug }).from(cityDistricts)
           .where(eq(cityDistricts.id, plot.districtId)).limit(1);
 
+        const [selectedTemplate] = parsed.data.templateId
+          ? await tx.select({ id: cityBuildingTemplates.id, name: cityBuildingTemplates.name })
+              .from(cityBuildingTemplates)
+              .where(and(
+                eq(cityBuildingTemplates.id, parsed.data.templateId),
+                eq(cityBuildingTemplates.isActive, true),
+                isNull(cityBuildingTemplates.deletedAt),
+              ))
+              .limit(1)
+          : [];
+        if (parsed.data.templateId && !selectedTemplate) {
+          return { error: jsonError(context, "TEMPLATE_UNAVAILABLE", "The selected building model is unavailable. Choose another listed building.", 409) };
+        }
+
+        const templateTag = selectedTemplate ? `[Building Template: ${selectedTemplate.name} | ${selectedTemplate.id}]` : "";
+        const formattedNotes = [templateTag, parsed.data.notes || `Requested plot ${plot.plotNumber}`].filter(Boolean).join(" ").slice(0, 1500);
+
         const [updatedPlot] = await tx.update(cityPlots).set({
           status: "PENDING_APPROVAL",
           assignedStartupId: startup.id,
@@ -655,7 +694,7 @@ export function createOwnerPortalRoutes(deps: OwnerPortalDeps = {}) {
 
         await tx.update(startups).set({
           requestedDistrictSlug: district?.slug ?? startup.requestedDistrictSlug,
-          requestedPlotNotes: parsed.data.notes || `Requested plot ${plot.plotNumber}`,
+          requestedPlotNotes: formattedNotes,
           updatedAt: new Date(),
         }).where(eq(startups.id, startup.id));
 
@@ -665,7 +704,7 @@ export function createOwnerPortalRoutes(deps: OwnerPortalDeps = {}) {
           action: "PLOT_REQUESTED",
           previousStatus: "AVAILABLE",
           nextStatus: "PENDING_APPROVAL",
-          notes: parsed.data.notes || `Plot ${plot.plotNumber} requested by owner`,
+          notes: formattedNotes,
           actorOwnerId: owner.id,
         });
 

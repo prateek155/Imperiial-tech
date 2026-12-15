@@ -104,7 +104,9 @@ function WindowGrid({ width, depth, floors }: { width: number; depth: number; fl
       dummy.scale.set(0.68, 0.88, 0.08);
       dummy.updateMatrix();
       mesh.current?.setMatrixAt(index, dummy.matrix);
-      const tint = new Color().setHSL(0.51 + ((index % 5) * 0.012), 0.48, 0.46 + ((index % 3) * 0.035));
+      const tint = index % 7 === 0
+        ? new Color("#ffd99e")
+        : new Color().setHSL(0.53 + ((index % 5) * 0.012), 0.56, 0.52 + ((index % 3) * 0.045));
       mesh.current?.setColorAt(index, tint);
       index += 1;
     };
@@ -157,27 +159,50 @@ function ProceduralBuildingBody({
   hovered: boolean;
 }) {
   const windows = floors <= 3 ? floors + 1 : floors;
+  const accentFrame = selected || hovered ? "#3ad8ff" : "#94b9d4";
   return (
     <>
-      <mesh castShadow position={[0, height / 2, 0]} receiveShadow>
-        <boxGeometry args={[width, height, depth]} />
-        <meshStandardMaterial color={bodyColor} emissive={selected || hovered ? "#167c9b" : "#071a28"} emissiveIntensity={selected || hovered ? 0.3 : 0.08} metalness={0.67} roughness={0.29} />
+      <mesh castShadow position={[0, 0.2, 0]} receiveShadow>
+        <boxGeometry args={[width + 1.1, 0.4, depth + 1.1]} />
+        <meshStandardMaterial color="#253447" metalness={0.45} roughness={0.62} />
       </mesh>
-      <mesh castShadow position={[0, height + 0.12, 0]}>
-        <boxGeometry args={[width + 0.9, 0.3, depth + 0.9]} />
-        <meshStandardMaterial color={selected ? "#84e8f6" : "#789cad"} metalness={0.7} roughness={0.35} />
+      <mesh castShadow position={[0, height / 2 + 0.15, 0]} receiveShadow>
+        <boxGeometry args={[width, height, depth]} />
+        <meshStandardMaterial color={bodyColor} emissive={selected || hovered ? "#1686aa" : "#0b2439"} emissiveIntensity={selected || hovered ? 0.36 : 0.14} metalness={0.72} roughness={0.22} />
+      </mesh>
+      <mesh castShadow position={[0, height + 0.3, 0]}>
+        <boxGeometry args={[width + 0.85, 0.34, depth + 0.85]} />
+        <meshStandardMaterial color={accentFrame} emissive={selected ? "#00a6d6" : "#0b2940"} emissiveIntensity={selected ? 0.45 : 0.12} metalness={0.74} roughness={0.28} />
       </mesh>
       {template === "innovation-campus" && (
-        <mesh castShadow position={[width / 2 + 2.2, height * 0.4, 0]} receiveShadow>
-          <boxGeometry args={[4.4, height * 0.78, depth * 0.76]} />
-          <meshStandardMaterial color={bodyColor} emissive="#0a1e2a" emissiveIntensity={0.1} metalness={0.6} roughness={0.34} />
+        <>
+          <mesh castShadow position={[width / 2 + 2.2, height * 0.4, 0]} receiveShadow>
+            <boxGeometry args={[4.4, height * 0.78, depth * 0.76]} />
+            <meshStandardMaterial color={bodyColor} emissive="#0d2a3d" emissiveIntensity={0.14} metalness={0.65} roughness={0.28} />
+          </mesh>
+          <mesh position={[0, height + 0.65, 0]}>
+            <sphereGeometry args={[Math.min(width, depth) * 0.34, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.5]} />
+            <meshStandardMaterial color="#7b5cf6" emissive="#5d3fd3" emissiveIntensity={0.42} metalness={0.5} roughness={0.2} transparent opacity={0.84} />
+          </mesh>
+        </>
+      )}
+      {template === "glass-skyscraper" && (
+        <mesh castShadow position={[0, height + 1.75, 0]}>
+          <cylinderGeometry args={[0.14, 0.42, 2.8, 12]} />
+          <meshStandardMaterial color="#a6d8f0" emissive="#1c8bb3" emissiveIntensity={0.35} metalness={0.82} roughness={0.18} />
         </mesh>
       )}
       {template === "premium-hq" && (
-        <mesh castShadow position={[0, height + 1.1, 0]}>
-          <boxGeometry args={[width * 0.55, 1.8, depth * 0.62]} />
-          <meshStandardMaterial color="#82b1c3" metalness={0.73} roughness={0.25} />
-        </mesh>
+        <>
+          <mesh castShadow position={[0, height + 1.25, 0]}>
+            <boxGeometry args={[width * 0.56, 1.9, depth * 0.62]} />
+            <meshStandardMaterial color="#9ad1ea" emissive="#185c82" emissiveIntensity={0.22} metalness={0.78} roughness={0.22} />
+          </mesh>
+          <mesh position={[0, height + 2.32, 0]}>
+            <boxGeometry args={[width * 0.48, 0.14, depth * 0.52]} />
+            <meshBasicMaterial color="#00d4ff" />
+          </mesh>
+        </>
       )}
       <WindowGrid depth={depth} floors={windows} width={width} />
     </>

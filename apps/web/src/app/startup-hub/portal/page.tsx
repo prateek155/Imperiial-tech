@@ -13,6 +13,7 @@ import {
 import {
   AlertCircle,
   BadgeCheck,
+  Building2,
   CheckCircle2,
   Clock,
   Image as ImageIcon,
@@ -122,6 +123,7 @@ type OwnerStartupState = {
     reviewNotes: string;
     requestedDistrictSlug: string | null;
     requestedPlotNotes: string;
+    requestedTemplateId?: string | null;
     verified: boolean;
     isPublished: boolean;
   };
@@ -149,6 +151,13 @@ type OwnerStartupState = {
     height: number;
     floors: number;
     defaultColor: string;
+    modelUrl?: string | null;
+  } | null;
+  requestedTemplate?: {
+    id: string;
+    name: string;
+    key: string;
+    category: string;
   } | null;
 };
 
@@ -209,9 +218,10 @@ export default function StartupOwnerPortalPage() {
   const [requestedDistrictSlug, setRequestedDistrictSlug] = useState("");
   const [requestedPlotNotes, setRequestedPlotNotes] = useState("");
 
-  // Plot request state
+  // Plot & building selection state
   const [districtFilter, setDistrictFilter] = useState("all");
   const [selectedPlotId, setSelectedPlotId] = useState("");
+  const [selectedTemplateId, setSelectedTemplateId] = useState("");
   const [plotRequestNotes, setPlotRequestNotes] = useState("");
 
   // Building customization state
@@ -250,6 +260,9 @@ export default function StartupOwnerPortalPage() {
     setCoverMediaId(s.coverMediaId);
     setRequestedDistrictSlug(s.requestedDistrictSlug ?? "");
     setRequestedPlotNotes(s.requestedPlotNotes);
+    if (s.requestedTemplateId) {
+      setSelectedTemplateId(s.requestedTemplateId);
+    }
 
     if (state.building) {
       const pending = state.building.customConfig?.pendingReview;
@@ -270,6 +283,9 @@ export default function StartupOwnerPortalPage() {
         ownerRequest<OwnerProfile>("/auth/me").catch(() => null),
       ]);
       setCitySnapshot(city);
+      if (city.templates.length > 0) {
+        setSelectedTemplateId((current) => current || city.templates[0]?.id || "");
+      }
       setOwner(me);
       if (!me) {
         setPortalData(null);
@@ -557,10 +573,11 @@ export default function StartupOwnerPortalPage() {
         method: "POST",
         body: JSON.stringify({
           plotId: selectedPlotId,
+          templateId: selectedTemplateId || null,
           notes: plotRequestNotes.trim(),
         }),
       });
-      setNotice("Plot request submitted as PENDING_APPROVAL. An administrator will verify and allocate the building.");
+      setNotice("Plot and building model request submitted as PENDING_APPROVAL. An administrator will verify and allocate your building.");
       setSelectedPlotId("");
       setPlotRequestNotes("");
       await refreshAll();
@@ -974,18 +991,51 @@ export default function StartupOwnerPortalPage() {
                               );
                             })}
                           </div>
+                          <div className="portal-building-picker">
+                            <div className="portal-picker-heading">
+                              <strong>Select Listed Building Model (Optional)</strong>
+                              <small>Choose from building models published by the Imperiial City administrator. Your selection is sent with your plot request.</small>
+                            </div>
+                            {citySnapshot.templates.length === 0 ? (
+                              <p className="portal-picker-empty">No listed building models loaded yet; an administrator will assign a building template during plot review.</p>
+                            ) : (
+                              <div className="portal-plot-grid">
+                                {citySnapshot.templates.map((tpl) => {
+                                  const isPicked = selectedTemplateId === tpl.id;
+                                  return (
+                                    <button
+                                      key={tpl.id}
+                                      type="button"
+                                      className={`portal-plot-card portal-building-card ${isPicked ? "is-selected" : ""}`}
+                                      onClick={() => setSelectedTemplateId(isPicked ? "" : tpl.id)}
+                                    >
+                                      <div className="portal-plot-card-head">
+                                        <strong>{tpl.name}</strong>
+                                        <span className="portal-building-color" style={{ backgroundColor: tpl.defaultColor }} title={tpl.defaultColor} />
+                                      </div>
+                                      <small>
+                                        <Building2 size={12} style={{ display: "inline", verticalAlign: "-2px", marginRight: 4 }} />
+                                        {tpl.category} • {tpl.modelUrl ? "Custom 3D GLB" : "Glass Architecture"}
+                                      </small>
+                                      <small>{tpl.width}m × {tpl.depth}m × {tpl.height}m ({tpl.floors} floors)</small>
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            )}
+                          </div>
                           <div className="cms-form-grid" style={{ marginTop: "1rem" }}>
                             <label className="cms-field is-wide">
                               <span>Request Rationale for City Manager</span>
                               <input
                                 value={plotRequestNotes}
                                 onChange={(e) => setPlotRequestNotes(e.target.value)}
-                                placeholder="Why this district & plot footprint fits your company"
+                                placeholder="Why this district, plot footprint, and building fit your company"
                               />
                             </label>
                             <div className="cms-form-actions">
                               <button type="submit" className="admin-primary-button" disabled={busy || !selectedPlotId}>
-                                <MapPin size={15} /> {busy ? "Submitting…" : "Request Selected Plot"}
+                                <MapPin size={15} /> {busy ? "Submitting…" : "Request Selected Plot & Building"}
                               </button>
                             </div>
                           </div>
@@ -1039,7 +1089,7 @@ export default function StartupOwnerPortalPage() {
                               <p>
                                 <strong>Plot {portalData.plot.plotNumber}</strong> ({portalData.plot.status}) in {portalData.district?.name ?? "District"} ({portalData.road?.displayName ?? "Main Road"})
                               </p>
-                              <p>Template: {portalData.template?.name ?? "Pending allocation"}</p>
+                              <p>Building Model: {portalData.template?.name ?? portalData.requestedTemplate?.name ?? "Pending allocation"}</p>
                             </>
                           ) : (
                             <p>Preferred district: {portalData.startup.requestedDistrictSlug ?? "Not specified"}. Request an available plot in Step 3.</p>
@@ -1079,6 +1129,7 @@ export default function StartupOwnerPortalPage() {
                         color={/^#[0-9a-fA-F]{6}$/.test(customColor) ? customColor : (portalData.template?.defaultColor ?? "#397BFF")}
                         districtSlug={portalData.district?.slug ?? portalData.startup.requestedDistrictSlug ?? "technology"}
                         logoUrl={previewBuildingLogoUrl}
+                        modelUrl={portalData.template?.modelUrl}
                         startupName={portalData.startup.name}
                         dimensions={portalData.template ? {
                           width: portalData.template.width,

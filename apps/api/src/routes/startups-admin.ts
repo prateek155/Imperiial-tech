@@ -130,12 +130,16 @@ startupsAdminRoutes.get("/", requireAdmin, auditAdminRequest, requirePermission(
 
     return context.json({
       success: true as const,
-      data: rows.map((row) => ({
-        ...row,
-        owner: ownerMap.get(row.ownerId) ?? null,
-        plot: plotByStartup.get(row.id) ?? null,
-        building: buildingByStartup.get(row.id) ?? null,
-      })),
+      data: rows.map((row) => {
+        const match = row.requestedPlotNotes?.match(/\[Building Template:[^|\]]+\|\s*([0-9a-f-]{36})\]/i);
+        return {
+          ...row,
+          requestedTemplateId: match?.[1] ?? null,
+          owner: ownerMap.get(row.ownerId) ?? null,
+          plot: plotByStartup.get(row.id) ?? null,
+          building: buildingByStartup.get(row.id) ?? null,
+        };
+      }),
     });
   } catch {
     return jsonError(context, "STARTUPS_UNAVAILABLE", "Startups could not be loaded.", 503);

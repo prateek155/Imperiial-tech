@@ -17,12 +17,14 @@ type StartupItem = {
   reviewNotes: string;
   requestedDistrictSlug: string | null;
   requestedPlotNotes: string;
+  requestedTemplateId?: string | null;
   verified: boolean;
   isPublished: boolean;
   owner: { id: string; email: string; displayName: string | null } | null;
   plot: { id: string; plotNumber: string; status: string } | null;
   building: {
     id: string;
+    templateId?: string;
     nameboardText: string;
     customColor?: string | null;
     customConfig?: {
@@ -260,6 +262,11 @@ export function StartupsManager({ mode }: { mode: "all" | "applications" }) {
                 <button className="admin-icon-button" aria-label="Close" onClick={() => setAllocateTarget(null)} type="button"><X size={18} /></button>
               </div>
               <form className="cms-form-grid" onSubmit={(e) => void submitAllocate(e)}>
+                {allocateTarget.requestedTemplateId && (
+                  <p className="cms-help-note is-wide">
+                    Owner selected building model: <strong>{templates.find((t) => t.id === allocateTarget.requestedTemplateId)?.name ?? allocateTarget.requestedTemplateId}</strong>
+                  </p>
+                )}
                 <label className="cms-field"><span>Available Plot *</span>
                   <select name="plotId" required defaultValue={allocateTarget.plot?.id ?? ""}>
                     <option value="">Select plot…</option>
@@ -268,8 +275,12 @@ export function StartupsManager({ mode }: { mode: "all" | "applications" }) {
                     ))}
                   </select>
                 </label>
-                <label className="cms-field"><span>Building Template *</span>
-                  <select name="templateId" required defaultValue={templates[0]?.id ?? ""}>
+                <label className="cms-field"><span>Building Model *</span>
+                  <select
+                    name="templateId"
+                    required
+                    defaultValue={allocateTarget.requestedTemplateId ?? allocateTarget.building?.templateId ?? templates[0]?.id ?? ""}
+                  >
                     {templates.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
                   </select>
                 </label>

@@ -639,15 +639,23 @@ cityAdminRoutes.get("/plots/:id/history", requireAdmin, auditAdminRequest, requi
 cityAdminRoutes.get("/templates", requireAdmin, auditAdminRequest, requirePermission("city.read"), async (context) => {
   try {
     const database = getDatabase(context.env);
-    const rows = await database.select().from(cityBuildingTemplates).where(isNull(cityBuildingTemplates.deletedAt)).orderBy(cityBuildingTemplates.name);
-    const media = await database.select({ id: mediaAssets.id, publicUrl: mediaAssets.publicUrl }).from(mediaAssets).where(eq(mediaAssets.isUploaded, true));
+    const [rows, media, usedBuildings] = await Promise.all([
+      database.select().from(cityBuildingTemplates).where(isNull(cityBuildingTemplates.deletedAt)).orderBy(cityBuildingTemplates.name),
+      database.select({ id: mediaAssets.id, publicUrl: mediaAssets.publicUrl }).from(mediaAssets).where(eq(mediaAssets.isUploaded, true)),
+      database.select({ templateId: cityBuildings.templateId }).from(cityBuildings).where(isNull(cityBuildings.deletedAt)),
+    ]);
     const mediaMap = new Map(media.map((item) => [item.id, item.publicUrl]));
+    const usageCountMap = new Map<string, number>();
+    for (const item of usedBuildings) {
+      usageCountMap.set(item.templateId, (usageCountMap.get(item.templateId) ?? 0) + 1);
+    }
     return context.json({
       success: true as const,
       data: rows.map((row) => ({
         ...row,
         modelUrl: row.modelMediaId ? mediaMap.get(row.modelMediaId) ?? null : null,
         previewUrl: row.previewMediaId ? mediaMap.get(row.previewMediaId) ?? null : null,
+        usageCount: usageCountMap.get(row.id) ?? 0,
       })),
     });
   } catch {
@@ -697,9 +705,54 @@ cityAdminRoutes.patch("/templates/:id", requireAdmin, auditAdminRequest, require
       updatedAt: new Date(),
     }).where(and(eq(cityBuildingTemplates.id, id.data), isNull(cityBuildingTemplates.deletedAt))).returning();
     if (!updated) return jsonError(context, "NOT_FOUND", "Template not found.", 404);
+    await recordAdminAudit(database, {
+      adminUserId: adminId,
+      event: "city.template.updated",
+      resource: "city_building_template",
+      resourceId: updated.id,
+    });
     return context.json({ success: true as const, data: updated });
   } catch {
     return jsonError(context, "UPDATE_FAILED", "Template could not be updated.", 400);
+  }
+});
+
+cityAdminRoutes.delete("/templates/:id", requireAdmin, auditAdminRequest, requirePermission("city.manage"), async (context) => {
+  const id = uuidSchema.safeParse(context.req.param("id"));
+  if (!id.success) return jsonError(context, "INVALID_ID", "Invalid template ID.");
+  try {
+    const database = getDatabase(context.env);
+    const adminId = context.get("admin").id;
+    const [existing] = await database.select().from(cityBuildingTemplates)
+      .where(and(eq(cityBuildingTemplates.id, id.data), isNull(cityBuildingTemplates.deletedAt))).limit(1);
+    if (!existing) return jsonError(context, "NOT_FOUND", "Template not found.", 404);
+    if (existing.isSystem) {
+      return jsonError(context, "PROTECTED_TEMPLATE", "System building templates cannot be deleted. You can deactivate or replace their 3D model instead.", 409);
+    }
+
+    const [inUse] = await database.select({ value: count() }).from(cityBuildings)
+      .where(and(eq(cityBuildings.templateId, existing.id), isNull(cityBuildings.deletedAt)));
+    if (Number(inUse?.value ?? 0) > 0) {
+      return jsonError(context, "TEMPLATE_IN_USE", "This building template is currently assigned to one or more placed buildings.", 409);
+    }
+
+    const [deleted] = await database.update(cityBuildingTemplates).set({
+      isActive: false,
+      deletedAt: new Date(),
+      updatedBy: adminId,
+      updatedAt: new Date(),
+    }).where(eq(cityBuildingTemplates.id, existing.id)).returning({ id: cityBuildingTemplates.id });
+
+    await recordAdminAudit(database, {
+      adminUserId: adminId,
+      event: "city.template.deleted",
+      resource: "city_building_template",
+      resourceId: existing.id,
+      metadata: { key: existing.key, name: existing.name },
+    });
+    return context.json({ success: true as const, data: deleted });
+  } catch {
+    return jsonError(context, "DELETE_FAILED", "Building template could not be deleted.", 503);
   }
 });
 
