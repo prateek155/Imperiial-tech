@@ -3,6 +3,7 @@ import "@fontsource-variable/inter/wght.css";
 import "./globals.css";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { FreeHomepagePopup } from "@/components/free-homepage-popup";
 import { siteConfig } from "@/config/site";
 import {
   fallbackProducts,
@@ -141,6 +142,7 @@ export default async function RootLayout({
         />
         <main id="main-content" tabIndex={-1}>{children}</main>
         <SiteFooter navigation={publicNavigation(bundle, "footer")} footerColumns={footerColumns} serviceLinks={serviceLinks} productLinks={productLinks} footerDescription={footerDescription} socialLinks={socialLinks} />
+        <FreeHomepagePopup services={serviceLinks.map((service) => ({ id: service.id, name: service.name }))} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: structuredData }}

@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { contactFormSchema, type ContactFormValues } from "@/lib/contact-schema";
 import { siteConfig } from "@/config/site";
+import { InquirySuccessScreen, type InquirySuccessDetails } from "@/components/inquiry-success-screen";
 
 type FieldErrors = Partial<Record<keyof ContactFormValues, string>>;
 type FormStatus = "idle" | "submitting" | "success" | "error" | "unavailable";
@@ -17,6 +18,7 @@ const contactEndpoint = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/$/, "")
 export function ContactForm({ services = [] }: { services?: ContactServiceOption[] }) {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<FormStatus>("idle");
+  const [submitted, setSubmitted] = useState<InquirySuccessDetails | null>(null);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -67,6 +69,16 @@ export function ContactForm({ services = [] }: { services?: ContactServiceOption
         throw new Error("The contact service returned an error.");
       }
 
+      const json = (await response.json().catch(() => ({}))) as { data?: { id?: string } };
+      const rawId = json.data?.id ?? "";
+      setSubmitted({
+        referenceId: rawId ? `INQ-${rawId.slice(0, 8).toUpperCase()}` : "INQ-RECEIVED",
+        name: parsed.data.name,
+        email: parsed.data.email,
+        subject: parsed.data.subject,
+        service: parsed.data.service || undefined,
+        submittedAt: new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }),
+      });
       setStatus("success");
       form.reset();
     } catch {
@@ -76,6 +88,18 @@ export function ContactForm({ services = [] }: { services?: ContactServiceOption
 
   function errorFor(field: keyof ContactFormValues) {
     return errors[field] ? `${field}-error` : undefined;
+  }
+
+  if (status === "success" && submitted) {
+    return (
+      <InquirySuccessScreen
+        details={submitted}
+        onReset={() => {
+          setSubmitted(null);
+          setStatus("idle");
+        }}
+      />
+    );
   }
 
   return (

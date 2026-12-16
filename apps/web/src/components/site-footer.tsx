@@ -1,6 +1,7 @@
 import { ArrowUpRight, Mail } from "lucide-react";
 import Link from "next/link";
 import { BrandLockup } from "@/components/brand-logo";
+import { LiveFooterClock } from "@/components/live-footer-clock";
 import { siteConfig } from "@/config/site";
 import { navigationItems, products, services, type NavigationItem } from "@/data/corporate-site";
 
@@ -33,18 +34,23 @@ export function SiteFooter({
   })).filter((column) => column.items.length > 0);
 
   return (
-    <footer className="site-footer">
+    <footer className="site-footer ws-footer">
       <div className="container">
         <div className={`footer-main ${configuredColumns.length ? "has-managed-footer" : ""}`}>
           <div className="footer-brand-block">
-            <Link className="brand footer-brand" href="/" aria-label="Imperiial Software Solutions home">
+            <Link className="brand footer-brand" href="/" aria-label="Imperiial.tech home">
               <BrandLockup width={164} />
             </Link>
             <p>{footerDescription}</p>
-            <a className="footer-email" href={`mailto:${siteConfig.email}`}>
-              <Mail aria-hidden="true" size={16} />
-              {siteConfig.email}
-            </a>
+            <div className="ws-footer-cta-row">
+              <Link className="ws-footer-cta-btn" href="/contact">
+                Start a conversation <ArrowUpRight size={14} aria-hidden="true" />
+              </Link>
+              <a className="footer-email" href={`mailto:${siteConfig.email}`}>
+                <Mail aria-hidden="true" size={16} />
+                {siteConfig.email}
+              </a>
+            </div>
           </div>
 
           {configuredColumns.length > 0 ? <div className="footer-managed-columns">
@@ -65,13 +71,13 @@ export function SiteFooter({
             {exploreLinks.map((item) => item.external
               ? <a href={item.href} key={item.href} rel="noreferrer" target="_blank">{item.label}</a>
               : <Link href={item.href} key={item.href}>{item.label}</Link>)}
-            {!navigation.some((item) => item.label === "Startup Hub") && <Link href="/startup-hub">Startup Hub</Link>}
+            {!navigation.some((item) => item.label === "Startup Hub") && <Link href="/startup-hub" target="_blank" rel="noreferrer noopener">Startup Hub</Link>}
           </div>
 
           <div className="footer-column">
             <h2>Services</h2>
             {footerServices.map((service) => (
-              <Link href={`/services#${service.slug ?? service.id}`} key={service.id}>
+              <Link href={`/services/${service.slug ?? service.id}`} key={service.id}>
                 {service.title ?? service.name}
               </Link>
             ))}
@@ -102,9 +108,13 @@ export function SiteFooter({
           </>}
         </div>
 
+        <div className="ws-footer-watermark" aria-hidden="true">
+          imperiial<span>.tech</span>
+        </div>
+
         <div className="footer-bottom">
           <p>© {new Date().getFullYear()} {siteConfig.name}</p>
-          <p>Technology for ideas moving forward.</p>
+          <LiveFooterClock />
           <div className="footer-legal">
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>

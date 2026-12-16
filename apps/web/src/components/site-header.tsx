@@ -1,10 +1,12 @@
 "use client";
 
-import { ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Code2, Cpu, Layers, Mail, Menu, Palette, Sparkles, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { BrandMark } from "@/components/brand-logo";
+import { dispatchOpenPreviewModal } from "@/components/free-homepage-popup";
+import { siteConfig } from "@/config/site";
 import { navigationItems, type NavigationItem } from "@/data/corporate-site";
 
 export type HeaderServiceItem = {
@@ -46,8 +48,11 @@ export function SiteHeader({
   const [menuOpen, setMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<DropdownKind | null>(null);
   const [mobileAccordion, setMobileAccordion] = useState<DropdownKind | null>(null);
+  const [headerHidden, setHeaderHidden] = useState(false);
+  const [headerScrolled, setHeaderScrolled] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastScrollY = useRef(0);
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -61,13 +66,27 @@ export function SiteHeader({
         setOpenDropdown(null);
       }
     }
+    function handleScroll() {
+      const y = window.scrollY;
+      setHeaderScrolled(y > 16);
+      const keepVisible = pathname.startsWith("/startup-hub/explore") || menuOpen || openDropdown !== null;
+      if (!keepVisible && y > 130 && y > lastScrollY.current) {
+        setHeaderHidden(true);
+      } else {
+        setHeaderHidden(false);
+      }
+      lastScrollY.current = y;
+    }
+
     window.addEventListener("keydown", handleKeyDown);
     window.addEventListener("mousedown", handlePointerDown);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("mousedown", handlePointerDown);
+      window.removeEventListener("scroll", handleScroll);
     };
-  }, []);
+  }, [menuOpen, openDropdown, pathname]);
 
   useEffect(() => {
     if (typeof window !== "undefined" && !window.location.hash) {
@@ -88,11 +107,12 @@ export function SiteHeader({
     cancelScheduledClose();
     closeTimerRef.current = setTimeout(() => {
       setOpenDropdown(null);
-    }, 130);
+    }, 140);
   }
 
   function openMenu(kind: DropdownKind) {
     cancelScheduledClose();
+    setHeaderHidden(false);
     setOpenDropdown(kind);
   }
 
@@ -103,9 +123,9 @@ export function SiteHeader({
     setMobileAccordion(null);
   }
 
-  const serviceMidpoint = Math.ceil(services.length / 2);
-  const primaryServices = services.slice(0, serviceMidpoint);
-  const secondaryServices = services.slice(serviceMidpoint);
+  const col1Services = services.slice(0, 3);
+  const col2Services = services.slice(3, 6);
+  const col3Services = services.slice(6);
   const spotlightProduct = products[0];
 
   function handleTopLinkClick(href: string, event: React.MouseEvent<HTMLAnchorElement>) {
@@ -118,20 +138,24 @@ export function SiteHeader({
 
   return (
     <header
-      className="site-header"
+      className={`site-header ws-header ${headerHidden ? "is-hidden" : ""} ${headerScrolled ? "is-scrolled" : ""}`}
       ref={headerRef}
       onMouseLeave={scheduleClose}
     >
       <div className="container nav-inner">
-        <Link
-          className="brand"
-          href="/"
-          aria-label="Imperiial.tech homepage"
-          onClick={(event) => handleTopLinkClick("/", event)}
-        >
-          <BrandMark />
-          <span className="brand-name">imperiial<span>.tech</span></span>
-        </Link>
+        <div className="ws-brand-cluster">
+          <Link
+            className="brand"
+            href="/"
+            aria-label="Imperiial.tech homepage"
+            onClick={(event) => handleTopLinkClick("/", event)}
+          >
+            <BrandMark />
+            <span className="brand-name">imperiial<span>.tech</span></span>
+          </Link>
+          <span className="ws-brand-sep" aria-hidden="true" />
+          <span className="ws-brand-tagline">PRODUCTS &amp; PLATFORMS</span>
+        </div>
 
         <nav className="desktop-nav" aria-label="Primary navigation">
           {items.map((item) => {
@@ -182,9 +206,33 @@ export function SiteHeader({
         </nav>
 
         <div className="nav-actions">
-          <Link className="nav-cta" href="/contact" onClick={closeAll}>
-            Get in touch <ArrowUpRight aria-hidden="true" size={16} />
+          <a className="ws-header-mail" href={`mailto:${siteConfig.email}`}>
+            <Mail size={14} aria-hidden="true" />
+            <span>{siteConfig.email}</span>
+          </a>
+          <Link
+            className="ws-header-hub-pill"
+            href="/startup-hub"
+            target="_blank"
+            rel="noreferrer noopener"
+            onClick={closeAll}
+          >
+            <span className="ws-cyan-dot" aria-hidden="true" />
+            <span>Startup Hub</span>
           </Link>
+          <button
+            className="ws-header-primary-cta"
+            type="button"
+            onClick={() => {
+              closeAll();
+              dispatchOpenPreviewModal();
+            }}
+          >
+            <span>Get a free preview</span>
+            <span className="ws-header-cta-arrow" aria-hidden="true">
+              <ArrowUpRight size={14} />
+            </span>
+          </button>
           <button
             aria-controls="mobile-navigation"
             aria-expanded={menuOpen}
@@ -200,67 +248,101 @@ export function SiteHeader({
 
       {openDropdown === "services" && services.length > 0 && (
         <div
-          className="nav-mega-panel"
+          className="ws-mega-panel"
           role="region"
           aria-label="Services menu"
           onMouseEnter={cancelScheduledClose}
           onMouseLeave={scheduleClose}
         >
-          <div className="container nav-mega-grid">
-            <div className="nav-mega-col">
-              <p className="nav-mega-heading">CORE SERVICES</p>
-              <div className="nav-mega-list">
-                {primaryServices.map((service) => (
-                  <Link className="nav-mega-item" href={service.href} key={service.id} onClick={closeAll}>
-                    <strong>{service.name}</strong>
-                    <span>{service.summary}</span>
-                  </Link>
-                ))}
-              </div>
-              <Link className="nav-mega-footer-link" href="/services" onClick={closeAll}>
-                EXPLORE ALL SERVICES <ArrowRight aria-hidden="true" size={14} />
-              </Link>
-            </div>
-
-            <div className="nav-mega-col">
-              <p className="nav-mega-heading">SPECIALIZED SOLUTIONS</p>
-              <div className="nav-mega-list">
-                {secondaryServices.map((service) => (
-                  <Link className="nav-mega-item" href={service.href} key={service.id} onClick={closeAll}>
-                    <strong>{service.name}</strong>
-                    <span>{service.summary}</span>
-                  </Link>
-                ))}
-              </div>
-              <Link className="nav-mega-footer-link" href="/contact" onClick={closeAll}>
-                START A PROJECT <ArrowRight aria-hidden="true" size={14} />
-              </Link>
-            </div>
-
-            <div className="nav-mega-col nav-mega-spotlight">
-              <p className="nav-mega-heading">SPOTLIGHT</p>
-              <div className="nav-mega-spotlight-list">
-                <div className="nav-mega-spotlight-card">
-                  <strong>Need custom software or AI integration?</strong>
-                  <p>Share your requirements and our engineering team will help define the right architecture.</p>
-                  <Link className="nav-mega-spotlight-link" href="/contact" onClick={closeAll}>
-                    Discuss your project <ArrowRight aria-hidden="true" size={14} />
-                  </Link>
+          <div className="container">
+            <div className="ws-mega-grid-4">
+              <div className="ws-mega-col">
+                <div className="ws-mega-col-head">
+                  <span className="ws-mega-icon"><Code2 size={17} /></span>
+                  <div>
+                    <strong>Web &amp; Mobile Apps</strong>
+                    <span>Business sites, apps &amp; portals</span>
+                  </div>
                 </div>
-                <div className="nav-mega-spotlight-card">
-                  <strong>Imperiial Startup Hub</strong>
-                  <p>Explore our interactive 3D virtual city built for emerging technology companies.</p>
-                  <Link
-                    className="nav-mega-spotlight-link"
-                    href="/startup-hub"
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    onClick={closeAll}
+                <div className="ws-mega-links">
+                  {col1Services.map((service) => (
+                    <Link className="ws-mega-link-row" href={service.href} key={service.id} onClick={closeAll}>
+                      <span>{service.name}</span>
+                      <ArrowUpRight size={14} aria-hidden="true" />
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              <div className="ws-mega-col">
+                <div className="ws-mega-col-head">
+                  <span className="ws-mega-icon"><Cpu size={17} /></span>
+                  <div>
+                    <strong>SaaS &amp; AI Systems</strong>
+                    <span>Platforms, automation &amp; APIs</span>
+                  </div>
+                </div>
+                <div className="ws-mega-links">
+                  {col2Services.map((service) => (
+                    <Link className="ws-mega-link-row" href={service.href} key={service.id} onClick={closeAll}>
+                      <span>{service.name}</span>
+                      <ArrowUpRight size={14} aria-hidden="true" />
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              <div className="ws-mega-col">
+                <div className="ws-mega-col-head">
+                  <span className="ws-mega-icon"><Palette size={17} /></span>
+                  <div>
+                    <strong>Cloud, UI &amp; Advisory</strong>
+                    <span>Design systems &amp; architecture</span>
+                  </div>
+                </div>
+                <div className="ws-mega-links">
+                  {col3Services.map((service) => (
+                    <Link className="ws-mega-link-row" href={service.href} key={service.id} onClick={closeAll}>
+                      <span>{service.name}</span>
+                      <ArrowUpRight size={14} aria-hidden="true" />
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              <div className="ws-mega-col is-last">
+                <div className="ws-mega-col-head">
+                  <span className="ws-mega-icon"><Layers size={17} /></span>
+                  <div>
+                    <strong>Quick Launch</strong>
+                    <span>Start with zero commitment</span>
+                  </div>
+                </div>
+                <div className="ws-mega-promo-box">
+                  <strong>Not sure what you need?</strong>
+                  <p>We design your homepage preview free around your brand, then scope the rest.</p>
+                  <button
+                    type="button"
+                    className="ws-mega-promo-btn"
+                    onClick={() => {
+                      closeAll();
+                      dispatchOpenPreviewModal();
+                    }}
                   >
-                    Open Startup Hub <ArrowUpRight aria-hidden="true" size={14} />
-                  </Link>
+                    <span>Get a free preview</span>
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </button>
                 </div>
               </div>
+            </div>
+
+            <div className="ws-mega-bottom">
+              <Link href="/services" onClick={closeAll}>
+                All services <ArrowUpRight size={14} aria-hidden="true" />
+              </Link>
+              <Link href="/contact" onClick={closeAll}>
+                Contact engineering team <ArrowUpRight size={14} aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </div>
@@ -268,103 +350,96 @@ export function SiteHeader({
 
       {openDropdown === "products" && products.length > 0 && (
         <div
-          className="nav-mega-panel"
+          className="ws-mega-panel"
           role="region"
           aria-label="Products menu"
           onMouseEnter={cancelScheduledClose}
           onMouseLeave={scheduleClose}
         >
-          <div className="container nav-mega-grid">
-            <div className="nav-mega-col">
-              <p className="nav-mega-heading">PRODUCTS &amp; PLATFORMS</p>
-              <div className="nav-mega-list">
-                {products.map((product) =>
-                  product.external ? (
-                    <a
-                      className="nav-mega-item"
-                      href={product.href}
-                      key={product.id}
-                      rel="noreferrer noopener"
-                      target="_blank"
-                      onClick={closeAll}
-                    >
-                      <strong className="nav-mega-item-title">
-                        {product.name}
-                        <ArrowUpRight aria-hidden="true" size={14} />
-                      </strong>
-                      <span>{product.summary}</span>
-                    </a>
-                  ) : (
-                    <Link className="nav-mega-item" href={product.href} key={product.id} onClick={closeAll}>
-                      <strong className="nav-mega-item-title">{product.name}</strong>
-                      <span>{product.summary}</span>
-                    </Link>
-                  ),
-                )}
-              </div>
-              <Link className="nav-mega-footer-link" href="/products" onClick={closeAll}>
-                SEE ALL PRODUCTS <ArrowRight aria-hidden="true" size={14} />
-              </Link>
-            </div>
-
-            <div className="nav-mega-col">
-              <p className="nav-mega-heading">ECOSYSTEM</p>
-              <div className="nav-mega-list">
-                <Link
-                  className="nav-mega-item"
-                  href="/startup-hub"
-                  rel="noreferrer noopener"
-                  target="_blank"
-                  onClick={closeAll}
-                >
-                  <strong className="nav-mega-item-title">
-                    Startup Hub City
-                    <ArrowUpRight aria-hidden="true" size={14} />
-                  </strong>
-                  <span>Discover approved startups inside a 3D virtual business metropolis.</span>
-                </Link>
-                <Link className="nav-mega-item" href="/startup-hub/portal" onClick={closeAll}>
-                  <strong>Startup Owner Portal</strong>
-                  <span>Register your startup, request a city plot, and customize your 3D building.</span>
-                </Link>
-              </div>
-              <Link className="nav-mega-footer-link" href="/startup-hub/explore" onClick={closeAll}>
-                EXPLORE 3D CITY <ArrowRight aria-hidden="true" size={14} />
-              </Link>
-            </div>
-
-            <div className="nav-mega-col nav-mega-spotlight">
-              <p className="nav-mega-heading">SPOTLIGHT</p>
-              <div className="nav-mega-spotlight-list">
-                {spotlightProduct && (
-                  <div className="nav-mega-spotlight-card">
-                    <strong>{spotlightProduct.name}</strong>
-                    <p>{spotlightProduct.summary}</p>
-                    {spotlightProduct.external ? (
+          <div className="container">
+            <div className="ws-mega-grid-3">
+              <div className="ws-mega-col">
+                <div className="ws-mega-col-head">
+                  <span className="ws-mega-icon"><Sparkles size={17} /></span>
+                  <div>
+                    <strong>Products &amp; Platforms</strong>
+                    <span>CMS-managed digital products</span>
+                  </div>
+                </div>
+                <div className="ws-mega-links">
+                  {products.map((product) =>
+                    product.external ? (
                       <a
-                        className="nav-mega-spotlight-link"
-                        href={spotlightProduct.href}
+                        className="ws-mega-link-row"
+                        href={product.href}
+                        key={product.id}
                         rel="noreferrer noopener"
                         target="_blank"
                         onClick={closeAll}
                       >
-                        {spotlightProduct.ctaText || "Launch product"} <ArrowUpRight aria-hidden="true" size={14} />
+                        <span>{product.name}</span>
+                        <ArrowUpRight size={14} aria-hidden="true" />
                       </a>
                     ) : (
-                      <Link className="nav-mega-spotlight-link" href={spotlightProduct.href} onClick={closeAll}>
-                        Explore {spotlightProduct.name} <ArrowRight aria-hidden="true" size={14} />
+                      <Link className="ws-mega-link-row" href={product.href} key={product.id} onClick={closeAll}>
+                        <span>{product.name}</span>
+                        <ArrowUpRight size={14} aria-hidden="true" />
                       </Link>
-                    )}
+                    ),
+                  )}
+                </div>
+              </div>
+
+              <div className="ws-mega-col">
+                <div className="ws-mega-col-head">
+                  <span className="ws-mega-icon"><Layers size={17} /></span>
+                  <div>
+                    <strong>Startup Hub Ecosystem</strong>
+                    <span>3D business metropolis &amp; portal</span>
                   </div>
-                )}
-                <div className="nav-mega-spotlight-card">
-                  <strong>Product Collaboration</strong>
-                  <p>Want to partner, integrate, or learn more about our platforms?</p>
-                  <Link className="nav-mega-spotlight-link" href="/contact" onClick={closeAll}>
-                    Talk to our team <ArrowRight aria-hidden="true" size={14} />
+                </div>
+                <div className="ws-mega-links">
+                  <Link className="ws-mega-link-row" href="/startup-hub" target="_blank" rel="noreferrer noopener" onClick={closeAll}>
+                    <span>Startup Hub Overview</span>
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </Link>
+                  <Link className="ws-mega-link-row" href="/startup-hub/explore" onClick={closeAll}>
+                    <span>Explore Interactive 3D City</span>
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </Link>
+                  <Link className="ws-mega-link-row" href="/startup-hub/portal" onClick={closeAll}>
+                    <span>Startup Owner Portal</span>
+                    <ArrowUpRight size={14} aria-hidden="true" />
                   </Link>
                 </div>
               </div>
+
+              <div className="ws-mega-col is-last">
+                <div className="ws-mega-promo-box">
+                  <strong>{spotlightProduct ? spotlightProduct.name : "Custom Platform Build"}</strong>
+                  <p>{spotlightProduct ? spotlightProduct.summary : "Partner with Imperiial.tech to shape scalable products and internal platforms."}</p>
+                  <button
+                    type="button"
+                    className="ws-mega-promo-btn"
+                    onClick={() => {
+                      closeAll();
+                      dispatchOpenPreviewModal();
+                    }}
+                  >
+                    <span>Get a free preview</span>
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div className="ws-mega-bottom">
+              <Link href="/products" onClick={closeAll}>
+                See all products <ArrowUpRight size={14} aria-hidden="true" />
+              </Link>
+              <Link href="/startup-hub/explore" onClick={closeAll}>
+                Open 3D City <ArrowUpRight size={14} aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </div>
@@ -450,6 +525,18 @@ export function SiteHeader({
             </Link>
           );
         })}
+        <button
+          type="button"
+          className="ws-pill-primary is-full"
+          style={{ marginTop: "0.75rem" }}
+          onClick={() => {
+            closeAll();
+            dispatchOpenPreviewModal();
+          }}
+        >
+          <span>Get a free preview</span>
+          <span className="ws-arrow-circle" aria-hidden="true"><ArrowUpRight size={14} /></span>
+        </button>
       </nav>
     </header>
   );
