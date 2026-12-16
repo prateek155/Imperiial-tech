@@ -16,6 +16,7 @@ export function BrandMark({
         height={size}
         className="brand-img brand-img-dark"
         priority
+        decoding="async"
         unoptimized
       />
       <Image
@@ -24,7 +25,8 @@ export function BrandMark({
         width={size}
         height={size}
         className="brand-img brand-img-light"
-        priority
+        loading="lazy"
+        decoding="async"
         unoptimized
       />
     </span>
@@ -42,6 +44,8 @@ export function BrandLockup({ width = 164 }: { width?: number }) {
         width={width}
         height={darkHeight}
         className="brand-lockup-img brand-img-dark"
+        loading="lazy"
+        decoding="async"
         unoptimized
       />
       <Image
@@ -50,6 +54,8 @@ export function BrandLockup({ width = 164 }: { width?: number }) {
         width={width}
         height={lightHeight}
         className="brand-lockup-img brand-img-light"
+        loading="lazy"
+        decoding="async"
         unoptimized
       />
     </span>

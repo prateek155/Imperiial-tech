@@ -1,9 +1,22 @@
+import { cache } from "react";
 import { pageCopy } from "@/data/page-copy";
 import { navigationItems, products as staticProducts, services as staticServices } from "@/data/corporate-site";
 import type { Metadata } from "next";
 
 const REVALIDATE_SECONDS = 60;
+const MEMORY_FRESH_MS = 60_000;
+const MEMORY_STALE_MS = 600_000;
+const FETCH_TIMEOUT_MS = 2_200;
 const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/$/, "");
+
+type CachedEntry = {
+  value: unknown;
+  freshUntil: number;
+  staleUntil: number;
+};
+
+const responseCache = new Map<string, CachedEntry>();
+const inFlightRequests = new Map<string, Promise<unknown>>();
 
 export type CmsSection = {
   key: string;
@@ -121,17 +134,59 @@ export type PublicSiteBundle = {
   };
 };
 
-async function getPublicData<T>(path: string, fallback: T): Promise<T> {
-  if (!apiBase) return fallback;
+async function fetchPublicPath<T>(path: string): Promise<T | undefined> {
+  if (!apiBase) return undefined;
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
   try {
-    const response = await fetch(`${apiBase}${path}`, { next: { revalidate: REVALIDATE_SECONDS } });
-    if (!response.ok) return fallback;
-    const payload = await response.json() as { success?: boolean; data?: T };
-    return payload.success && payload.data !== undefined && payload.data !== null ? payload.data : fallback;
+    const response = await fetch(`${apiBase}${path}`, {
+      next: { revalidate: REVALIDATE_SECONDS },
+      signal: controller.signal,
+    });
+    if (!response.ok) return undefined;
+    const payload = (await response.json()) as { success?: boolean; data?: T };
+    if (payload.success && payload.data !== undefined && payload.data !== null) {
+      const now = Date.now();
+      responseCache.set(path, {
+        value: payload.data,
+        freshUntil: now + MEMORY_FRESH_MS,
+        staleUntil: now + MEMORY_STALE_MS,
+      });
+      return payload.data;
+    }
+    return undefined;
   } catch {
-    return fallback;
+    return undefined;
+  } finally {
+    clearTimeout(timeoutId);
   }
 }
+
+function dedupedFetch<T>(path: string): Promise<T | undefined> {
+  const existing = inFlightRequests.get(path);
+  if (existing) return existing as Promise<T | undefined>;
+  const pending = fetchPublicPath<T>(path).finally(() => {
+    inFlightRequests.delete(path);
+  });
+  inFlightRequests.set(path, pending);
+  return pending;
+}
+
+const getPublicData = cache(async function getPublicData<T>(path: string, fallback: T): Promise<T> {
+  if (!apiBase) return fallback;
+  const now = Date.now();
+  const cached = responseCache.get(path);
+  if (cached && now < cached.freshUntil) {
+    return cached.value as T;
+  }
+  if (cached && now < cached.staleUntil) {
+    void dedupedFetch<T>(path);
+    return cached.value as T;
+  }
+  const fresh = await dedupedFetch<T>(path);
+  if (fresh !== undefined) return fresh;
+  return cached ? (cached.value as T) : fallback;
+});
 
 const emptyBundle: PublicSiteBundle = {
   site: {},

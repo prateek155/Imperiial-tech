@@ -21,7 +21,7 @@ export function dispatchOpenPreviewModal(defaultService?: string) {
 
 export function FreeHomepagePopup({ services = [] }: { services?: FreePreviewServiceOption[] }) {
   const pathname = usePathname();
-  const [minimized, setMinimized] = useState(false);
+  const [nearFooter, setNearFooter] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedService, setSelectedService] = useState("");
@@ -60,7 +60,7 @@ export function FreeHomepagePopup({ services = [] }: { services?: FreePreviewSer
     if (!footer || typeof IntersectionObserver === "undefined") return;
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting) setMinimized(true);
+        setNearFooter(Boolean(entries[0]?.isIntersecting));
       },
       { threshold: 0.12 },
     );
@@ -130,7 +130,7 @@ export function FreeHomepagePopup({ services = [] }: { services?: FreePreviewSer
   return (
     <>
       {!hideFloatingWidget && !dismissed && (
-        <div className={`ws-free-popup-wrap ${minimized ? "is-minimized" : ""}`}>
+        <div className={`ws-free-popup-wrap ${nearFooter ? "is-near-footer" : ""}`}>
           <div className="ws-free-popup-card" role="dialog" aria-label="Free homepage preview offer">
             <div className="ws-free-popup-top">
               <strong>
@@ -139,10 +139,10 @@ export function FreeHomepagePopup({ services = [] }: { services?: FreePreviewSer
               <button
                 type="button"
                 className="ws-popup-close"
-                aria-label="Minimize free homepage prompt"
-                onClick={() => setMinimized(true)}
+                aria-label="Close free homepage prompt"
+                onClick={() => setDismissed(true)}
               >
-                <X size={13} />
+                <X size={14} />
               </button>
             </div>
             <p>Built around your brand &amp; logo before you commit — zero templates.</p>
@@ -158,28 +158,6 @@ export function FreeHomepagePopup({ services = [] }: { services?: FreePreviewSer
               <span className="ws-arrow-circle" aria-hidden="true">
                 <ArrowUpRight size={14} />
               </span>
-            </button>
-          </div>
-
-          <div className="ws-free-popup-pill">
-            <button
-              type="button"
-              className="ws-free-popup-pill-btn"
-              onClick={() => {
-                setSubmitted(null);
-                setModalOpen(true);
-              }}
-            >
-              <Sparkles size={13} aria-hidden="true" />
-              <span>Free homepage</span>
-            </button>
-            <button
-              type="button"
-              className="ws-popup-close"
-              aria-label="Dismiss free homepage pill"
-              onClick={() => setDismissed(true)}
-            >
-              <X size={12} />
             </button>
           </div>
         </div>

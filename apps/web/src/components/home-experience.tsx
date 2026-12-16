@@ -1,9 +1,10 @@
 "use client";
 
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Lightbulb, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { dispatchOpenPreviewModal } from "@/components/free-homepage-popup";
+import { HowItWorks } from "@/components/how-it-works";
 import { siteConfig } from "@/config/site";
 import { principles } from "@/data/corporate-site";
 import { pageCopy } from "@/data/page-copy";
@@ -348,11 +349,11 @@ export function HomeExperience({
 
   const carouselRef = useRef<HTMLDivElement>(null);
   const serviceScrollRef = useRef<HTMLDivElement>(null);
-  const folderRefs = useRef<Array<HTMLElement | null>>([]);
 
   useEffect(() => {
     if (slidePaused) return;
     const timer = setInterval(() => {
+      if (document.hidden) return;
       setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 5500);
     return () => clearInterval(timer);
@@ -361,53 +362,11 @@ export function HomeExperience({
   useEffect(() => {
     if (procPaused) return;
     const timer = setInterval(() => {
+      if (document.hidden) return;
       setActiveProc((prev) => (prev + 1) % BUILD_STAGES.length);
     }, 4500);
     return () => clearInterval(timer);
   }, [procPaused]);
-
-  useEffect(() => {
-    function fitFolderTops() {
-      const cards = folderRefs.current.filter((card): card is HTMLElement => Boolean(card));
-      if (!cards.length) return;
-      const rawOver = Math.max(
-        0,
-        ...cards.map((card, index) => 24 + index * 54 + card.offsetHeight + 12 - window.innerHeight),
-      );
-      const over = Math.min(16, rawOver);
-      cards.forEach((card, index) => {
-        card.style.top = `${24 + index * 54 - over}px`;
-      });
-    }
-
-    function updateFolderDepthScale() {
-      const cards = folderRefs.current.filter((card): card is HTMLElement => Boolean(card));
-      cards.forEach((card, index) => {
-        const nextCard = cards[index + 1];
-        if (!nextCard) {
-          card.style.transform = "scale(1)";
-          return;
-        }
-        const cardTop = card.getBoundingClientRect().top;
-        const nextTop = nextCard.getBoundingClientRect().top;
-        const overlapGap = nextTop - cardTop;
-        const overlapProgress = Math.max(0, Math.min(1, 1 - (overlapGap - 54) / 280));
-        const scale = 1 - overlapProgress * 0.04;
-        card.style.transform = `scale(${scale.toFixed(4)})`;
-      });
-    }
-
-    fitFolderTops();
-    updateFolderDepthScale();
-    window.addEventListener("resize", fitFolderTops);
-    window.addEventListener("resize", updateFolderDepthScale);
-    window.addEventListener("scroll", updateFolderDepthScale, { passive: true });
-    return () => {
-      window.removeEventListener("resize", fitFolderTops);
-      window.removeEventListener("resize", updateFolderDepthScale);
-      window.removeEventListener("scroll", updateFolderDepthScale);
-    };
-  }, []);
 
   const filteredServices = useMemo(
     () => (srvFilter === "all" ? services : services.filter((service) => service.filterGroup === srvFilter)),
@@ -1009,89 +968,8 @@ export function HomeExperience({
         </section>
       )}
 
-      {/* 9. STICKY DEPTH-SCALED STACKING FOLDER CARDS */}
-      <section id="how-it-works" className="ws-light-band ws-folder-section">
-        <div className="container">
-          <div className="ws-folder-header-row">
-            <div>
-              <span className="ws-eyebrow-light">● How it works</span>
-              <h2 className="ws-light-h2">
-                How a website project <span>works.</span>
-              </h2>
-            </div>
-            <div className="ws-folder-sub">
-              <p>Three steps, and the first two cost you nothing.</p>
-              <span className="ws-eyebrow-light">Keep scrolling down to stack folders ↓</span>
-            </div>
-          </div>
-
-          <div className="ws-folder-why-bar">
-            <Lightbulb size={18} aria-hidden="true" />
-            <div>
-              <strong>Why is the homepage free?</strong> Because seeing a custom concept built for your own brand lets you evaluate quality before committing.
-            </div>
-          </div>
-
-          <div className="ws-folder-stack">
-            <article className="ws-folder-card is-step1" ref={(el) => { folderRefs.current[0] = el; }}>
-              <div className="ws-folder-tab-row">
-                <div className="ws-folder-tab">📝 Tell us about your business</div>
-                <svg className="ws-folder-ear" viewBox="0 0 28 28" aria-hidden="true"><path d="M0 0 C0 16, 12 28, 28 28 L0 28 Z" fill="currentColor" /></svg>
-              </div>
-              <div className="ws-folder-body">
-                <div className="ws-folder-left">
-                  <span className="ws-step-label">STEP 01 / 03</span>
-                  <p>What you do, who your customers are, and what the site or platform has to achieve. A few lines is enough to start.</p>
-                </div>
-                <div className="ws-folder-right">
-                  <div className="ws-folder-row"><span className="ws-folder-num">1</span><span>A quick brief via form or email — whichever works best</span></div>
-                  <div className="ws-folder-row"><span className="ws-folder-num">2</span><span>What your business builds and who you serve</span></div>
-                  <div className="ws-folder-row"><span className="ws-folder-num">3</span><span>Optional service selection &amp; phone number for quick sync</span></div>
-                  <div className="ws-folder-row"><span className="ws-folder-num">4</span><span>A direct engineering reply within a few hours</span></div>
-                </div>
-              </div>
-            </article>
-
-            <article className="ws-folder-card is-step2" ref={(el) => { folderRefs.current[1] = el; }}>
-              <div className="ws-folder-tab-row">
-                <div className="ws-folder-tab">🎨 We design your homepage — free</div>
-                <svg className="ws-folder-ear" viewBox="0 0 28 28" aria-hidden="true"><path d="M0 0 C0 16, 12 28, 28 28 L0 28 Z" fill="currentColor" /></svg>
-              </div>
-              <div className="ws-folder-body">
-                <div className="ws-folder-left">
-                  <span className="ws-step-label is-cyan">STEP 02 / 03</span>
-                  <p>A real homepage, built from your logo, your colours and your business — so you see exactly how your site will look.</p>
-                </div>
-                <div className="ws-folder-right">
-                  <div className="ws-folder-row"><span className="ws-folder-hour">HOURS 0–2</span><span>We study your logo, your business and your audience</span></div>
-                  <div className="ws-folder-row"><span className="ws-folder-hour">HOURS 2–6</span><span>We plan layout architecture around what visitors need first</span></div>
-                  <div className="ws-folder-row"><span className="ws-folder-hour">HOURS 6–18</span><span>We design it with your real business details — zero dummy text</span></div>
-                  <div className="ws-folder-row"><span className="ws-folder-hour">HOURS 18–24</span><span>Checked on phone &amp; desktop and delivered with design notes</span></div>
-                </div>
-              </div>
-            </article>
-
-            <article className="ws-folder-card is-step3" ref={(el) => { folderRefs.current[2] = el; }}>
-              <div className="ws-folder-tab-row">
-                <div className="ws-folder-tab">🚀 Like it? We build the rest</div>
-                <svg className="ws-folder-ear" viewBox="0 0 28 28" aria-hidden="true"><path d="M0 0 C0 16, 12 28, 28 28 L0 28 Z" fill="currentColor" /></svg>
-              </div>
-              <div className="ws-folder-body">
-                <div className="ws-folder-left">
-                  <span className="ws-step-label">STEP 03 / 03</span>
-                  <p>If the preview fits your vision, we scope and build the complete platform. If it doesn’t, you owe nothing.</p>
-                </div>
-                <div className="ws-folder-right">
-                  <div className="ws-folder-row"><span className="ws-folder-num">1</span><span>The full technical scope and milestone plan, in writing</span></div>
-                  <div className="ws-folder-row"><span className="ws-folder-num">2</span><span>Design and full-stack build, verified across real devices</span></div>
-                  <div className="ws-folder-row"><span className="ws-folder-num">3</span><span>Domain, edge hosting, CMS, security &amp; SEO configured</span></div>
-                  <div className="ws-folder-row"><span className="ws-folder-num">4</span><span>A dedicated engineering team that supports you after launch</span></div>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
+      {/* 9. STICKY STACKING FOLDER CARDS */}
+      <HowItWorks />
 
       {/* 10. PRODUCTS (MIGME) & ENGAGEMENT TRACKS */}
       {(!productsSection || productsSection.enabled) && (
