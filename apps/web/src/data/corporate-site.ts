@@ -149,9 +149,38 @@ export const products: Product[] = [
   {
     id: "migme",
     name: "MIGME",
-    category: "Imperiial.tech product",
+    category: "SaaS · Railway Catering Automation",
     summary:
-      "MIGME is part of the Imperiial.tech product portfolio. A full product overview will be shared as its details are ready.",
+      "Every railway catering order in one place before the train arrives — reads vendor emails and WhatsApp orders, prints GST bills, and runs bulk WhatsApp campaigns.",
+    detail:
+      "MIGME connects to vendor email inboxes and WhatsApp Business numbers, converts incoming orders into clean structured bills, handles instant GST printing, tracks station deliveries, and sends bulk WhatsApp campaigns from your own number.",
+    websiteUrl: "https://migme.in",
+    ctaText: "Visit migme.in",
+    features: [
+      "Email & WhatsApp Order Parsing",
+      "Instant GST Bill Printing",
+      "Station Delivery Tracking",
+      "Bulk WhatsApp Campaigns",
+    ],
+    technologies: ["Next.js", "WhatsApp Business", "Email Parser", "GST Billing"],
+  },
+  {
+    id: "retro-foods",
+    name: "Retro Foods",
+    category: "Client Platform · E-Catering Operations",
+    summary:
+      "Every train food order across delivery platforms organized on one live board — automatically parses incoming order emails, flags duplicates or missing fields, and exports clean reports.",
+    detail:
+      "Built by Imperiial for Retro Foods, this e-catering hub captures confirmation emails, tables, and PDFs across platforms like Yatri Restro, puts train/seat/item details on a searchable live board, flags anomalies automatically, and exports account CSVs.",
+    websiteUrl: "https://retrofoods.in",
+    ctaText: "Visit retrofoods.in",
+    features: [
+      "Multi-Platform Email Ingestion",
+      "Live Train Order Board",
+      "Duplicate & Anomaly Flags",
+      "Fast Search & CSV Export",
+    ],
+    technologies: ["TypeScript", "Email Parser", "Live Order Board", "CSV Export"],
   },
 ];
 

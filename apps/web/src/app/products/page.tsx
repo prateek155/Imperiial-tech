@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowUpRight, Boxes } from "lucide-react";
-import Link from "next/link";
 import { ActionLink } from "@/components/action-link";
 import { ContactCta } from "@/components/contact-cta";
 import { PageIntro } from "@/components/page-intro";
@@ -50,9 +49,14 @@ export default async function ProductsPage() {
             <p className="eyebrow">{copy.featuredEyebrow}</p>
             <h2>{featuredProduct?.name ?? copy.featuredTitle}</h2>
             <p className="large-copy">{featuredProduct?.detail || featuredProduct?.summary || copy.featuredDescription}</p>
-            <Link className="text-link" href="/contact">
-              Ask about MIGME <ArrowUpRight aria-hidden="true" size={16} />
-            </Link>
+            <a
+              className="text-link"
+              href={featuredProduct?.websiteUrl || "https://migme.in"}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              {featuredProduct?.ctaText || "Visit migme.in"} <ArrowUpRight aria-hidden="true" size={16} />
+            </a>
           </div>
         </div>
       </section>

@@ -207,8 +207,58 @@ export function getPublicServices() {
   return getPublicData<CmsService[]>("/public/content/services", []);
 }
 
-export function getPublicProducts() {
-  return getPublicData<CmsProduct[]>("/public/content/products", []);
+function fallbackAsCmsProduct(product: ReturnType<typeof fallbackProducts>[number]): CmsProduct {
+  return {
+    id: product.id,
+    name: product.name,
+    slug: product.id,
+    tagline: product.summary,
+    category: product.category,
+    summary: product.summary,
+    detail: product.detail ?? product.summary,
+    logoMediaId: null,
+    coverMediaId: null,
+    logoUrl: product.logoUrl ?? null,
+    coverUrl: product.coverUrl ?? null,
+    features: product.features ?? [],
+    technologies: product.technologies ?? [],
+    websiteUrl: product.websiteUrl ?? null,
+    ctaText: product.ctaText ?? "Visit product",
+    featured: true,
+    status: "PUBLISHED",
+  };
+}
+
+export async function getPublicProducts(): Promise<CmsProduct[]> {
+  const cmsList = await getPublicData<CmsProduct[]>("/public/content/products", []);
+  const defaults = fallbackProducts();
+  const defaultsBySlug = new Map(defaults.map((item) => [item.id, item]));
+
+  const merged = cmsList.map((item) => {
+    const key = item.slug.toLowerCase();
+    const fallback = defaultsBySlug.get(key) ?? defaults.find((d) => d.name.toLowerCase() === item.name.toLowerCase());
+    if (!fallback) return item;
+    const hasLegacyCopy = item.summary.includes("will be shared as its details are ready");
+    return {
+      ...item,
+      category: hasLegacyCopy ? fallback.category : item.category,
+      summary: hasLegacyCopy ? fallback.summary : item.summary,
+      detail: item.detail || fallback.detail || fallback.summary,
+      websiteUrl: item.websiteUrl || fallback.websiteUrl || null,
+      ctaText: item.websiteUrl ? item.ctaText : (fallback.ctaText || item.ctaText),
+      features: item.features.length ? item.features : (fallback.features ?? []),
+      technologies: item.technologies.length ? item.technologies : (fallback.technologies ?? []),
+    };
+  });
+
+  for (const fallback of defaults) {
+    const exists = merged.some(
+      (item) => item.slug.toLowerCase() === fallback.id || item.name.toLowerCase() === fallback.name.toLowerCase(),
+    );
+    if (!exists) merged.push(fallbackAsCmsProduct(fallback));
+  }
+
+  return merged;
 }
 
 export function getPublicPortfolio() {
@@ -227,8 +277,22 @@ export function getPublicService(slug: string) {
   return getPublicData<CmsService | null>(`/public/content/services/${encodeURIComponent(slug)}`, null);
 }
 
-export function getPublicProduct(slug: string) {
-  return getPublicData<CmsProduct | null>(`/public/content/products/${encodeURIComponent(slug)}`, null);
+export async function getPublicProduct(slug: string) {
+  const cmsItem = await getPublicData<CmsProduct | null>(`/public/content/products/${encodeURIComponent(slug)}`, null);
+  const fallback = fallbackProducts().find((item) => item.id === slug.toLowerCase());
+  if (!cmsItem) return fallback ? fallbackAsCmsProduct(fallback) : null;
+  if (!fallback) return cmsItem;
+  const hasLegacyCopy = cmsItem.summary.includes("will be shared as its details are ready");
+  return {
+    ...cmsItem,
+    category: hasLegacyCopy ? fallback.category : cmsItem.category,
+    summary: hasLegacyCopy ? fallback.summary : cmsItem.summary,
+    detail: cmsItem.detail || fallback.detail || fallback.summary,
+    websiteUrl: cmsItem.websiteUrl || fallback.websiteUrl || null,
+    ctaText: cmsItem.websiteUrl ? cmsItem.ctaText : (fallback.ctaText || cmsItem.ctaText),
+    features: cmsItem.features.length ? cmsItem.features : (fallback.features ?? []),
+    technologies: cmsItem.technologies.length ? cmsItem.technologies : (fallback.technologies ?? []),
+  };
 }
 
 export function getPublicPortfolioProject(slug: string) {

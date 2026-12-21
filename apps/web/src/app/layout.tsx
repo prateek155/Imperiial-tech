@@ -130,6 +130,7 @@ export default async function RootLayout({
     id: product.id,
     name: product.name,
     slug: "slug" in product && typeof product.slug === "string" ? product.slug : product.id,
+    websiteUrl: safeCmsHref(product.websiteUrl),
   }));
   const apiOrigin = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/api\/v1\/?$/, "");
   return (

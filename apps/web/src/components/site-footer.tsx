@@ -5,7 +5,7 @@ import { LiveFooterClock } from "@/components/live-footer-clock";
 import { siteConfig } from "@/config/site";
 import { navigationItems, products, services, type NavigationItem } from "@/data/corporate-site";
 
-type FooterLink = { id: string; name: string; slug?: string; title?: string };
+type FooterLink = { id: string; name: string; slug?: string; title?: string; websiteUrl?: string | null };
 type FooterColumn = { title: string; itemIds: string[] };
 
 export function SiteFooter({
@@ -86,11 +86,17 @@ export function SiteFooter({
 
           <div className="footer-column footer-connect">
             <h2>Products &amp; connect</h2>
-            {productLinks.map((product) => (
-              <Link href={`/products#${product.slug ?? product.id}`} key={product.id}>
-                {product.name}
-              </Link>
-            ))}
+            {productLinks.map((product) =>
+              product.websiteUrl && product.websiteUrl.startsWith("https://") ? (
+                <a href={product.websiteUrl} key={product.id} rel="noreferrer noopener" target="_blank">
+                  {product.name} <ArrowUpRight aria-hidden="true" size={12} />
+                </a>
+              ) : (
+                <Link href={`/products#${product.slug ?? product.id}`} key={product.id}>
+                  {product.name}
+                </Link>
+              ),
+            )}
             <Link href="/contact">Contact us</Link>
             <div className="footer-social">
               <span>Social</span>

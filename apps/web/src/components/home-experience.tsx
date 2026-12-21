@@ -61,40 +61,44 @@ type Props = {
 
 const HERO_SLIDES = [
   {
-    url: "imperiial.tech/startup-hub/explore",
-    tag: "3D VIRTUAL METROPOLIS",
-    title: "Imperiial Startup Hub City",
-    desc: "Six industry districts, central glowing roundabout fountain, named avenues, plot requests & custom GLB headquarters.",
-    phone: "Startup Hub & 3D City",
-    btn: "Startup Hub",
-    href: "/startup-hub/explore",
+    url: "migme.in",
+    tag: "SAAS CATERING · LIVE PRODUCT",
+    title: "MIGME — SaaS Catering",
+    desc: "Every railway catering order in one place before the train arrives — reads emails & WhatsApp orders, prints GST bills, and runs bulk WhatsApp campaigns.",
+    phone: "MIGME Order Hub",
+    btn: "migme.in",
+    href: "https://migme.in",
+    external: true,
   },
   {
-    url: "imperiial.tech/products",
-    tag: "IN-HOUSE PRODUCT",
-    title: "MIGME Product Platform",
-    desc: "Imperiial.tech digital product ecosystem managed dynamically through our Control Center CMS.",
-    phone: "MIGME Overview",
-    btn: "Products",
-    href: "/products",
+    url: "retrofoods.in",
+    tag: "E-CATERING OPERATIONS",
+    title: "Retro Foods — Order Board",
+    desc: "Reads train food order emails across delivery platforms, extracts train/seat/item details onto a searchable live board, flags anomalies, and exports CSVs.",
+    phone: "Retro E-Catering",
+    btn: "retrofoods.in",
+    href: "https://retrofoods.in",
+    external: true,
   },
   {
-    url: "imperiial.tech/admin",
-    tag: "RBAC + CMS CONTROL CENTER",
-    title: "Unified Control Center",
-    desc: "Role-based dashboard controlling Corporate CMS, Media Library, Email Templates & 3D City Plot Allocations.",
-    phone: "Admin Control Center",
-    btn: "Blueprints",
-    href: "#blueprints",
+    url: "imperiialco.tech/services",
+    tag: "EDUCATION SAAS · SCHOOL ERP",
+    title: "CampusPulse — School ERP",
+    desc: "End-to-end school management suite connecting admissions, attendance tracking, automated fee ledgers, exam reports & parent-teacher portals.",
+    phone: "School ERP Suite",
+    btn: "School ERP",
+    href: "/services/saas-product-development",
+    external: false,
   },
   {
-    url: "imperiial.tech/services",
-    tag: "FULL-STACK ENGINEERING",
-    title: "Custom SaaS & AI Workflows",
-    desc: "Type-safe Next.js frontends backed by Hono Workers, Neon PostgreSQL, and automated notifications.",
-    phone: "SaaS & AI Systems",
-    btn: "Services",
-    href: "/services",
+    url: "imperiialco.tech/services",
+    tag: "AUTOMATION & INTEGRATIONS",
+    title: "AutoSync — AI & API Workflows",
+    desc: "Connects Gmail/IMAP inboxes, WhatsApp Business, payment webhooks & databases into zero-manual-entry business automation pipelines.",
+    phone: "Automation Engine",
+    btn: "Automation",
+    href: "/services/ai-integration-and-automation",
+    external: false,
   },
 ] as const;
 
@@ -140,24 +144,24 @@ const ARCH_BLUEPRINTS = {
     noteText: "Server-side authorization and safe URL validation ensure draft content and private inquiries stay protected.",
   },
   migme: {
-    goalTitle: "Modular Digital Product Architecture",
-    goalText: "MIGME sits within Imperiial.tech’s product suite, designed for iterative growth and CMS-backed public documentation.",
+    goalTitle: "Railway Catering & E-Commerce Automation",
+    goalText: "MIGME automates order ingestion from vendor emails and WhatsApp Business, GST bill printing, station delivery tracking, and bulk WhatsApp campaigns.",
     tags: [
-      { color: "#00d4ff", label: "Product Suite" },
-      { color: "#397bff", label: "Scalable Core" },
-      { color: "#f5b041", label: "Roadmap Ready" },
+      { color: "#00d4ff", label: "5000+ Orders/Mo" },
+      { color: "#397bff", label: "WhatsApp + Email" },
+      { color: "#18f0b4", label: "GST Billing" },
     ],
-    planTitle: "Product-First Foundation",
+    planTitle: "Multi-Tenant Operations Stack",
     steps: [
-      "Dedicated product pages dynamically fed by CMS product records",
-      "Structured feature breakdowns, technology badges, and external launch links",
-      "Direct inquiry routing for partners exploring product collaboration",
+      "Connects vendor email inboxes and WhatsApp numbers to parse coach, seat & items automatically",
+      "Generates one-click GST invoices and updates station delivery executive queues live",
+      "Runs Excel/CSV/PDF bulk WhatsApp campaigns & automated post-bill customer review links",
     ],
-    outTitle: "Consistent Brand & UX",
-    outText: "Built on the shared Imperiial design system so product overviews stay cohesive with core engineering services.",
-    flow: "CMS Product Entry -> Validation -> Public Route -> Contact Inquiry",
-    noteTitle: "Honest Positioning",
-    noteText: "Overview details publish dynamically as verified releases roll out — avoiding invented metrics.",
+    outTitle: "90% Business Automation",
+    outText: "Built by Imperiial with workspace isolation, encrypted email credentials, and instant CSV audit exports.",
+    flow: "Email / WhatsApp -> Auto Parser -> Live Orders & GST Print -> Delivery + Campaigns",
+    noteTitle: "Live in Production at migme.in",
+    noteText: "Processing 20,000+ saved railway catering orders across multi-tenant client workspaces.",
   },
 } as const;
 
@@ -250,24 +254,22 @@ function HeroSlideVisual({ slideIndex }: { slideIndex: number }) {
   if (slideIndex === 0) {
     return (
       <svg viewBox="0 0 420 185" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <defs>
-          <radialGradient id="heroCityGlow" cx="50%" cy="55%" r="45%">
-            <stop offset="0%" stopColor="#00D4FF" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#070D1B" stopOpacity="0" />
-          </radialGradient>
-        </defs>
         <rect width="420" height="185" fill="#070D1B" />
-        <ellipse cx="210" cy="128" rx="170" ry="60" fill="url(#heroCityGlow)" />
-        <path d="M40 135 L210 75 L380 135 L210 175 Z" fill="#0E1B33" stroke="#24406E" />
-        <ellipse cx="210" cy="126" rx="34" ry="13" fill="#0A2847" stroke="#00D4FF" strokeWidth="1.5" />
-        <circle cx="210" cy="124" r="6" fill="#78F0FF" />
-        <rect x="78" y="64" width="28" height="62" rx="3" fill="#173463" stroke="#397BFF" />
-        <rect x="122" y="48" width="32" height="74" rx="3" fill="#1D4078" stroke="#00D4FF" />
-        <rect x="192" y="24" width="36" height="76" rx="4" fill="#214E8E" stroke="#7AE8FF" />
-        <rect x="266" y="54" width="30" height="68" rx="3" fill="#17386B" stroke="#397BFF" />
-        <rect x="314" y="72" width="26" height="54" rx="3" fill="#132A52" stroke="#22D3EE" />
-        <rect x="172" y="148" width="76" height="18" rx="4" fill="#0F1F3B" stroke="#00D4FF" />
-        <text x="210" y="160" textAnchor="middle" fill="#DDF8FF" fontFamily="monospace" fontSize="7.5">STARTUP HUB GATE</text>
+        <rect x="20" y="18" width="110" height="148" rx="10" fill="#0E1B33" stroke="#274375" />
+        <rect x="34" y="34" width="58" height="10" rx="4" fill="#00D4FF" />
+        <text x="34" y="64" fill="#89B4E8" fontFamily="monospace" fontSize="8">EMAIL ORDERS</text>
+        <text x="34" y="84" fill="#89B4E8" fontFamily="monospace" fontSize="8">WHATSAPP BOT</text>
+        <text x="34" y="104" fill="#18F0B4" fontFamily="monospace" fontSize="8">GST PRINTING</text>
+        <text x="34" y="124" fill="#DCEBFF" fontFamily="monospace" fontSize="8">CAMPAIGNS</text>
+        <rect x="144" y="18" width="256" height="72" rx="10" fill="#102140" stroke="#397BFF" />
+        <text x="160" y="45" fill="#FFF" fontFamily="sans-serif" fontWeight="700" fontSize="13">MIGME — SaaS Catering</text>
+        <text x="160" y="66" fill="#89B4E8" fontFamily="monospace" fontSize="8.5">Email + WhatsApp Orders · 1-Click GST</text>
+        <rect x="144" y="98" width="122" height="68" rx="10" fill="#0D1930" stroke="#254272" />
+        <rect x="278" y="98" width="122" height="68" rx="10" fill="#0D1930" stroke="#18F0B4" />
+        <text x="158" y="124" fill="#67E8F9" fontFamily="sans-serif" fontWeight="700" fontSize="14">5000+</text>
+        <text x="158" y="144" fill="#DCEBFF" fontFamily="monospace" fontSize="8">Monthly Orders</text>
+        <text x="292" y="124" fill="#18F0B4" fontFamily="sans-serif" fontWeight="700" fontSize="14">90%</text>
+        <text x="292" y="144" fill="#B5FDE3" fontFamily="monospace" fontSize="8">Automated</text>
       </svg>
     );
   }
@@ -275,18 +277,19 @@ function HeroSlideVisual({ slideIndex }: { slideIndex: number }) {
     return (
       <svg viewBox="0 0 420 185" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <rect width="420" height="185" fill="#070D1B" />
-        <rect x="20" y="18" width="110" height="148" rx="10" fill="#0E1B33" stroke="#274375" />
-        <rect x="34" y="34" width="52" height="10" rx="4" fill="#00D4FF" />
-        <rect x="34" y="56" width="80" height="8" rx="4" fill="#213862" />
-        <rect x="144" y="18" width="256" height="70" rx="10" fill="#102140" stroke="#397BFF" />
-        <text x="162" y="46" fill="#FFF" fontFamily="sans-serif" fontWeight="700" fontSize="14">MIGME Platform Workspace</text>
-        <text x="162" y="66" fill="#89B4E8" fontFamily="monospace" fontSize="9">Modular Product Core · Live CMS Metadata</text>
-        <rect x="144" y="98" width="122" height="68" rx="10" fill="#0D1930" stroke="#254272" />
-        <rect x="278" y="98" width="122" height="68" rx="10" fill="#0D1930" stroke="#18F0B4" />
-        <circle cx="164" cy="122" r="8" fill="#397BFF" />
-        <circle cx="298" cy="122" r="8" fill="#18F0B4" />
-        <text x="180" y="126" fill="#DCEBFF" fontFamily="monospace" fontSize="9">Release Ready</text>
-        <text x="314" y="126" fill="#B5FDE3" fontFamily="monospace" fontSize="9">API Synced</text>
+        <rect x="18" y="16" width="384" height="50" rx="10" fill="#102140" stroke="#00D4FF" />
+        <text x="34" y="38" fill="#FFF" fontFamily="sans-serif" fontWeight="700" fontSize="12.5">Retro E-Catering · Live Order Board</text>
+        <text x="34" y="54" fill="#7DE8FF" fontFamily="monospace" fontSize="8.5">Platform Emails -&gt; Train, Coach, Seat &amp; Items Synced</text>
+        <rect x="18" y="76" width="186" height="92" rx="10" fill="#0D182E" stroke="#263D68" />
+        <text x="32" y="98" fill="#67E8F9" fontFamily="monospace" fontSize="8.5">TRN #12723 · CONFIRMED</text>
+        <rect x="32" y="108" width="150" height="8" rx="4" fill="#2563EB" />
+        <rect x="32" y="124" width="120" height="8" rx="4" fill="#1D3663" />
+        <text x="32" y="152" fill="#18F0B4" fontFamily="monospace" fontSize="8">✔ Clean CSV Ready</text>
+        <rect x="216" y="76" width="186" height="92" rx="10" fill="#0D182E" stroke="#18F0B4" />
+        <text x="230" y="98" fill="#F5B041" fontFamily="monospace" fontSize="8.5">⚑ ANOMALY REVIEW</text>
+        <rect x="230" y="108" width="140" height="8" rx="4" fill="#1F3B6D" />
+        <rect x="230" y="124" width="110" height="8" rx="4" fill="#1F3B6D" />
+        <text x="230" y="152" fill="#DCEBFF" fontFamily="monospace" fontSize="8">11,000+ Orders Saved</text>
       </svg>
     );
   }
@@ -294,28 +297,41 @@ function HeroSlideVisual({ slideIndex }: { slideIndex: number }) {
     return (
       <svg viewBox="0 0 420 185" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <rect width="420" height="185" fill="#070D1B" />
-        <rect x="18" y="16" width="94" height="152" rx="10" fill="#0D182E" stroke="#263D68" />
-        <text x="30" y="38" fill="#00D4FF" fontFamily="monospace" fontSize="8">ADMIN RBAC</text>
-        <rect x="28" y="50" width="74" height="18" rx="5" fill="#1D3D75" />
-        <rect x="28" y="76" width="74" height="14" rx="4" fill="#13223F" />
-        <rect x="124" y="16" width="278" height="64" rx="10" fill="#0E1B34" stroke="#00D4FF" />
-        <text x="142" y="44" fill="#FFF" fontFamily="sans-serif" fontWeight="600" fontSize="11">CMS Pages · Services · 3D City Plots · Email</text>
-        <rect x="124" y="92" width="278" height="76" rx="10" fill="#0D182F" stroke="#233A63" />
-        <rect x="140" y="120" width="160" height="8" rx="4" fill="#397BFF" />
-        <rect x="140" y="138" width="210" height="6" rx="3" fill="#20365D" />
+        <rect x="18" y="16" width="96" height="152" rx="10" fill="#0D182E" stroke="#263D68" />
+        <text x="30" y="38" fill="#00D4FF" fontFamily="monospace" fontSize="8">SCHOOL ERP</text>
+        <rect x="28" y="50" width="76" height="18" rx="5" fill="#1D3D75" />
+        <text x="36" y="62" fill="#FFF" fontFamily="monospace" fontSize="7.5">Admissions</text>
+        <rect x="28" y="74" width="76" height="16" rx="4" fill="#13223F" />
+        <text x="36" y="85" fill="#9BB2D4" fontFamily="monospace" fontSize="7.5">Attendance</text>
+        <rect x="28" y="96" width="76" height="16" rx="4" fill="#13223F" />
+        <text x="36" y="107" fill="#9BB2D4" fontFamily="monospace" fontSize="7.5">Fee Ledger</text>
+        <rect x="28" y="118" width="76" height="16" rx="4" fill="#13223F" />
+        <text x="36" y="129" fill="#9BB2D4" fontFamily="monospace" fontSize="7.5">Report Cards</text>
+        <rect x="126" y="16" width="276" height="68" rx="10" fill="#0E1B34" stroke="#397BFF" />
+        <text x="142" y="43" fill="#FFF" fontFamily="sans-serif" fontWeight="700" fontSize="12.5">CampusPulse ERP Dashboard</text>
+        <text x="142" y="63" fill="#89B4E8" fontFamily="monospace" fontSize="8.5">Principal · Teachers · Parents · Transport</text>
+        <rect x="126" y="94" width="132" height="74" rx="10" fill="#0D182F" stroke="#233A63" />
+        <text x="142" y="122" fill="#67E8F9" fontFamily="sans-serif" fontWeight="700" fontSize="13">98.4%</text>
+        <text x="142" y="144" fill="#DCEBFF" fontFamily="monospace" fontSize="8">Daily Sync</text>
+        <rect x="270" y="94" width="132" height="74" rx="10" fill="#0D182F" stroke="#18F0B4" />
+        <text x="286" y="122" fill="#18F0B4" fontFamily="sans-serif" fontWeight="700" fontSize="13">1-Click</text>
+        <text x="286" y="144" fill="#B5FDE3" fontFamily="monospace" fontSize="8">Fee Receipts</text>
       </svg>
     );
   }
   return (
     <svg viewBox="0 0 420 185" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <rect width="420" height="185" fill="#070D1B" />
-      <path d="M98 92 H155 M235 92 H292" stroke="#00D4FF" strokeWidth="2" strokeDasharray="4 3" />
-      <rect x="24" y="60" width="76" height="64" rx="12" fill="#0F1F3C" stroke="#397BFF" />
-      <rect x="156" y="54" width="80" height="76" rx="12" fill="#132952" stroke="#00D4FF" />
-      <rect x="294" y="60" width="102" height="64" rx="12" fill="#0F1F3C" stroke="#18F0B4" />
-      <text x="62" y="98" textAnchor="middle" fill="#FFF" fontFamily="sans-serif" fontWeight="700" fontSize="10">Zod Gate</text>
-      <text x="196" y="98" textAnchor="middle" fill="#FFF" fontFamily="sans-serif" fontWeight="700" fontSize="10">Hono + AI</text>
-      <text x="345" y="98" textAnchor="middle" fill="#FFF" fontFamily="sans-serif" fontWeight="700" fontSize="10">Neon + Resend</text>
+      <path d="M108 92 H152 M248 92 H292" stroke="#00D4FF" strokeWidth="2" strokeDasharray="4 3" />
+      <rect x="18" y="54" width="90" height="76" rx="12" fill="#0F1F3C" stroke="#397BFF" />
+      <text x="63" y="88" textAnchor="middle" fill="#FFF" fontFamily="sans-serif" fontWeight="700" fontSize="10">Gmail / WA</text>
+      <text x="63" y="106" textAnchor="middle" fill="#89B4E8" fontFamily="monospace" fontSize="7.5">Webhooks</text>
+      <rect x="152" y="48" width="96" height="88" rx="12" fill="#132952" stroke="#00D4FF" />
+      <text x="200" y="86" textAnchor="middle" fill="#FFF" fontFamily="sans-serif" fontWeight="700" fontSize="10.5">AI + Queue</text>
+      <text x="200" y="106" textAnchor="middle" fill="#67E8F9" fontFamily="monospace" fontSize="7.5">AutoSync Core</text>
+      <rect x="292" y="54" width="110" height="76" rx="12" fill="#0F1F3C" stroke="#18F0B4" />
+      <text x="347" y="88" textAnchor="middle" fill="#FFF" fontFamily="sans-serif" fontWeight="700" fontSize="10">CRM + ERP</text>
+      <text x="347" y="106" textAnchor="middle" fill="#18F0B4" fontFamily="monospace" fontSize="7.5">DB + Alerts</text>
     </svg>
   );
 }
@@ -474,11 +490,19 @@ export function HomeExperience({
                   </div>
 
                   <div className="ws-showcase-controls">
-                    <Link className="ws-live-btn" href={slide.href}>
-                      <span className="ws-gdot" aria-hidden="true" />
-                      <span>Explore {slide.btn}</span>
-                      <ArrowUpRight size={13} aria-hidden="true" />
-                    </Link>
+                    {slide.external ? (
+                      <a className="ws-live-btn" href={slide.href} target="_blank" rel="noreferrer noopener">
+                        <span className="ws-gdot" aria-hidden="true" />
+                        <span>Visit {slide.btn}</span>
+                        <ArrowUpRight size={13} aria-hidden="true" />
+                      </a>
+                    ) : (
+                      <Link className="ws-live-btn" href={slide.href}>
+                        <span className="ws-gdot" aria-hidden="true" />
+                        <span>Explore {slide.btn}</span>
+                        <ArrowUpRight size={13} aria-hidden="true" />
+                      </Link>
+                    )}
                     <div className="ws-showcase-dots" role="tablist" aria-label="Platform highlights">
                       {HERO_SLIDES.map((item, idx) => (
                         <button
@@ -562,47 +586,57 @@ export function HomeExperience({
           <div className="ws-carousel-track" ref={carouselRef} onScroll={updateCarouselProgress}>
             <article className="ws-carousel-card">
               <div>
-                <div className="ws-carousel-meta"><div className="ws-carousel-pills"><span>3D City</span><span>Three.js</span></div><span>01</span></div>
+                <div className="ws-carousel-meta"><div className="ws-carousel-pills"><span>SaaS</span><span>migme.in</span></div><span>01</span></div>
+                <h3>{products[0]?.name || "MIGME"}</h3>
+                <p>{products[0]?.summary || "Every railway catering order in one place — reads emails and WhatsApp orders, prints GST bills, and runs bulk campaigns."}</p>
+              </div>
+              <div className="ws-carousel-shot is-blue">
+                <span className="ws-shot-path">migme.in</span>
+                <a href={products[0]?.external ? products[0].href : "https://migme.in"} target="_blank" rel="noreferrer noopener" className="ws-shot-pill">
+                  Visit migme.in <ArrowUpRight size={13} />
+                </a>
+              </div>
+            </article>
+
+            <article className="ws-carousel-card">
+              <div>
+                <div className="ws-carousel-meta"><div className="ws-carousel-pills"><span>Client Product</span><span>retrofoods.in</span></div><span>02</span></div>
+                <h3>{products[1]?.name || "Retro Foods"}</h3>
+                <p>{products[1]?.summary || "Train food orders from every platform parsed into one searchable live board with anomaly flags and CSV exports."}</p>
+              </div>
+              <div className="ws-carousel-shot">
+                <span className="ws-shot-path">retrofoods.in</span>
+                <a href={products[1]?.external ? products[1].href : "https://retrofoods.in"} target="_blank" rel="noreferrer noopener" className="ws-shot-pill">
+                  Visit retrofoods.in <ArrowUpRight size={13} />
+                </a>
+              </div>
+            </article>
+
+            <article className="ws-carousel-card">
+              <div>
+                <div className="ws-carousel-meta"><div className="ws-carousel-pills"><span>EdTech SaaS</span><span>ERP</span></div><span>03</span></div>
+                <h3>CampusPulse School ERP</h3>
+                <p>Unified student admissions, live attendance, fee receipts, exam reports, transport routing &amp; parent portal.</p>
+              </div>
+              <div className="ws-carousel-shot is-blue"><span className="ws-shot-path">/services/saas-product-development</span><Link href="/services" className="ws-shot-pill">Explore ERP <ArrowUpRight size={13} /></Link></div>
+            </article>
+
+            <article className="ws-carousel-card">
+              <div>
+                <div className="ws-carousel-meta"><div className="ws-carousel-pills"><span>Automation</span><span>AI + API</span></div><span>04</span></div>
+                <h3>AutoSync Workflows &amp; Integrations</h3>
+                <p>Automated Gmail/IMAP email ingestion, WhatsApp Business triggers, webhooks, and multi-system sync pipelines.</p>
+              </div>
+              <div className="ws-carousel-shot"><span className="ws-shot-path">WEBHOOKS + PARSERS</span><Link href="/services" className="ws-shot-pill">View Automation <ArrowUpRight size={13} /></Link></div>
+            </article>
+
+            <article className="ws-carousel-card">
+              <div>
+                <div className="ws-carousel-meta"><div className="ws-carousel-pills"><span>3D City</span><span>Three.js</span></div><span>05</span></div>
                 <h3>Startup Hub Metropolis</h3>
-                <p>Six industry districts, central fountain plaza, named roads, and interactive GLB headquarters.</p>
+                <p>Six industry districts, central fountain plaza, named roads, owner onboarding &amp; interactive GLB headquarters.</p>
               </div>
-              <div className="ws-carousel-shot"><span className="ws-shot-path">/startup-hub/explore</span><Link href="/startup-hub/explore" className="ws-shot-pill">Explore 3D City <ArrowUpRight size={13} /></Link></div>
-            </article>
-
-            <article className="ws-carousel-card">
-              <div>
-                <div className="ws-carousel-meta"><div className="ws-carousel-pills"><span>Product</span><span>CMS</span></div><span>02</span></div>
-                <h3>{products[0]?.name || "MIGME Platform"}</h3>
-                <p>{products[0]?.summary || "In-house digital product suite dynamically managed from Control Center."}</p>
-              </div>
-              <div className="ws-carousel-shot is-blue"><span className="ws-shot-path">/products</span><Link href={products[0]?.href || "/products"} target={products[0]?.external ? "_blank" : undefined} rel={products[0]?.external ? "noreferrer noopener" : undefined} className="ws-shot-pill">View {products[0]?.name || "MIGME"} <ArrowUpRight size={13} /></Link></div>
-            </article>
-
-            <article className="ws-carousel-card">
-              <div>
-                <div className="ws-carousel-meta"><div className="ws-carousel-pills"><span>Admin</span><span>RBAC</span></div><span>03</span></div>
-                <h3>Unified Control Center</h3>
-                <p>Role-guarded dashboard managing pages, services, email templates, R2 media, and city plots.</p>
-              </div>
-              <div className="ws-carousel-shot"><span className="ws-shot-path">6 ADMIN ROLES</span><a href="#blueprints" className="ws-shot-pill">Inspect RBAC <ArrowUpRight size={13} /></a></div>
-            </article>
-
-            <article className="ws-carousel-card">
-              <div>
-                <div className="ws-carousel-meta"><div className="ws-carousel-pills"><span>Founders</span><span>Portal</span></div><span>04</span></div>
-                <h3>Startup Owner Onboarding</h3>
-                <p>Founder verification, plot reservation requests, listed 3D building selector &amp; live preview.</p>
-              </div>
-              <div className="ws-carousel-shot is-blue"><span className="ws-shot-path">/startup-hub/portal</span><Link href="/startup-hub/portal" className="ws-shot-pill">Open Portal <ArrowUpRight size={13} /></Link></div>
-            </article>
-
-            <article className="ws-carousel-card">
-              <div>
-                <div className="ws-carousel-meta"><div className="ws-carousel-pills"><span>Automation</span><span>AI + API</span></div><span>05</span></div>
-                <h3>AI &amp; Cloud Workflows</h3>
-                <p>Edge APIs, rate-limited endpoints, and automated Resend email orchestration built on Hono.</p>
-              </div>
-              <div className="ws-carousel-shot"><span className="ws-shot-path">CLOUDFLARE + NODE</span><Link href="/services" className="ws-shot-pill">View Services <ArrowUpRight size={13} /></Link></div>
+              <div className="ws-carousel-shot is-blue"><span className="ws-shot-path">/startup-hub/explore</span><Link href="/startup-hub/explore" className="ws-shot-pill">Explore 3D City <ArrowUpRight size={13} /></Link></div>
             </article>
           </div>
 
@@ -945,22 +979,29 @@ export function HomeExperience({
             <div className="ws-dual-track-grid">
               <div className="ws-product-feature-card">
                 <div>
-                  <span className="ws-eyebrow-light">Imperiial.tech Product</span>
-                  <h3>{products[0]?.name || "MIGME"}</h3>
+                  <span className="ws-eyebrow-light">Live Products Portfolio</span>
+                  <h3>{products[0]?.name || "MIGME"} &amp; {products[1]?.name || "Retro Foods"}</h3>
                   <p>{products[0]?.summary || pageCopy.products.featuredDescription}</p>
                 </div>
                 <div className="ws-product-actions">
-                  {products[0]?.external ? (
-                    <a className="ws-btn-dark-pill" href={products[0].href} target="_blank" rel="noreferrer noopener">
-                      <span>{products[0].ctaText || "Open MIGME"}</span>
-                      <span className="ws-ac" aria-hidden="true"><ArrowUpRight size={14} /></span>
-                    </a>
-                  ) : (
-                    <Link className="ws-btn-dark-pill" href={products[0]?.href || "/products"}>
-                      <span>{products[0]?.ctaText || "Explore Products"}</span>
-                      <span className="ws-ac" aria-hidden="true"><ArrowUpRight size={14} /></span>
-                    </Link>
-                  )}
+                  <a
+                    className="ws-btn-dark-pill"
+                    href={products[0]?.external ? products[0].href : "https://migme.in"}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
+                    <span>Visit {products[0]?.name || "MIGME"} (migme.in)</span>
+                    <span className="ws-ac" aria-hidden="true"><ArrowUpRight size={14} /></span>
+                  </a>
+                  <a
+                    className="ws-pill-outline-cyan"
+                    href={products[1]?.external ? products[1].href : "https://retrofoods.in"}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
+                    <span>Visit {products[1]?.name || "Retro Foods"} (retrofoods.in)</span>
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
                   <Link className="ws-mono-link" href="/products">VIEW ALL PRODUCTS →</Link>
                 </div>
               </div>

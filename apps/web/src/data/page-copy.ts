@@ -59,16 +59,16 @@ export const pageCopy = {
   },
   products: {
     eyebrow: "Products & platforms",
-    title: "Products built from ideas with room to grow.",
+    title: "Live software products powering real businesses.",
     description:
-      "Imperiial.tech is developing its own digital products and platforms. We will share product details as they are ready to publish.",
-    featuredEyebrow: "In the portfolio",
+      "Explore flagship SaaS platforms and client operations software engineered by Imperiial — including MIGME and Retro Foods.",
+    featuredEyebrow: "Flagship SaaS product",
     featuredTitle: "MIGME",
     featuredDescription:
-      "MIGME is an Imperiial.tech product. A detailed overview is being prepared; this page will be updated when verified product information is available.",
-    platformTitle: "A portfolio designed to evolve.",
+      "MIGME reads vendor emails and WhatsApp orders for railway catering teams, prints GST bills in one click, tracks station deliveries, and runs bulk WhatsApp campaigns.",
+    platformTitle: "Built to automate daily operations.",
     platformDescription:
-      "This product area is structured so future platform overviews can be added from managed content without changing the page layout.",
+      "From multi-tenant SaaS products like MIGME to dedicated e-catering boards, School ERPs, and custom inbox/API automations — everything is engineered end-to-end.",
   },
   portfolio: {
     eyebrow: "Portfolio",

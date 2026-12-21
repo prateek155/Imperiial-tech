@@ -102,17 +102,21 @@ export default async function HomePage() {
           features: product.features,
         };
       })
-    : fallbackProductList.map((product) => ({
-        id: product.id,
-        name: product.name,
-        category: product.category,
-        summary: product.summary,
-        detail: product.detail,
-        href: `/products#${product.id}`,
-        external: false,
-        ctaText: product.ctaText || "Explore product",
-        features: product.features ?? [],
-      }));
+    : fallbackProductList.map((product) => {
+        const ext = safeCmsHref(product.websiteUrl);
+        const external = Boolean(ext && ext.startsWith("https://"));
+        return {
+          id: product.id,
+          name: product.name,
+          category: product.category,
+          summary: product.summary,
+          detail: product.detail,
+          href: ext ?? `/products#${product.id}`,
+          external,
+          ctaText: product.ctaText || "Explore product",
+          features: product.features ?? [],
+        };
+      });
 
   const servicesSectionMeta = sections.find((item) => item.key === "services");
   const productsSectionMeta = sections.find((item) => item.key === "products");
