@@ -439,19 +439,6 @@ export function HomeExperience({
                     Your homepage concept is tailored to your brand —{" "}
                     <a href="#how-it-works">zero risk before committing</a>.
                   </p>
-
-                  <div className="ws-oval-proof">
-                    <svg className="ws-oval-svg" viewBox="0 0 360 66" preserveAspectRatio="none" aria-hidden="true">
-                      <ellipse className="ws-oval-path" cx="180" cy="33" rx="174" ry="27" />
-                    </svg>
-                    <div className="ws-stack-dots" aria-hidden="true">
-                      <span style={{ background: "#0a1020" }}>NX</span>
-                      <span style={{ background: "#2563eb" }}>TS</span>
-                      <span style={{ background: "#0099c4" }}>HN</span>
-                      <span style={{ background: "#0f766e" }}>PG</span>
-                    </div>
-                    <span className="ws-oval-label">Next.js · Hono Workers · Neon DB · Three.js</span>
-                  </div>
                 </div>
 
                 {/* Live Interactive Platform Browser + Phone Mockup */}

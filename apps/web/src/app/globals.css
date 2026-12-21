@@ -22,7 +22,11 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-padding-top: 6rem; }
+html {
+  scroll-padding-top: 6rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
 
 body {
   min-width: 320px;
@@ -32,6 +36,15 @@ body {
   font-family: "Inter Variable", Inter, "Segoe UI", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 body::before {
@@ -1963,8 +1976,13 @@ a.admin-nav-item:hover { background: #121e2e; color: #e3ebf7; }
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   padding-bottom: 0.75rem;
-  scrollbar-width: thin;
-  scrollbar-color: #2563eb transparent;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.ws-carousel-track::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 .ws-carousel-card {
   flex: 0 0 min(390px, 86%);
@@ -2252,9 +2270,14 @@ a.admin-nav-item:hover { background: #121e2e; color: #e3ebf7; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.9rem;
   align-content: start;
-  padding-right: 0.5rem;
-  scrollbar-width: thin;
-  scrollbar-color: #00d4ff transparent;
+  padding-right: 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.ws-service-scroll-grid::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 .ws-srv-card {
   display: flex;
