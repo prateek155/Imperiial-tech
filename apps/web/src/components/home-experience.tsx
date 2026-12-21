@@ -504,26 +504,6 @@ export function HomeExperience({
                 <div className="ws-hero-stat"><strong>100%</strong><span>Custom TypeScript Code</span></div>
                 <span className="ws-mono-blue">BUILT TO SCALE ↗</span>
               </div>
-
-              <div className="ws-switcher-strip">
-                {HERO_SLIDES.map((item, idx) => (
-                  <button
-                    key={item.url}
-                    type="button"
-                    className={`ws-switcher-card ${activeSlide === idx ? "is-active" : ""}`}
-                    onClick={() => {
-                      setSlidePaused(true);
-                      setActiveSlide(idx);
-                    }}
-                  >
-                    <div>
-                      <small>0{idx + 1} · {item.tag.split(" ")[0]}</small>
-                      <strong>{item.title}</strong>
-                    </div>
-                    <ArrowUpRight size={14} aria-hidden="true" />
-                  </button>
-                ))}
-              </div>
             </div>
           </div>
         </section>

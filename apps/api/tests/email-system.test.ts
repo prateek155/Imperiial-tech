@@ -474,6 +474,31 @@ test("Owner Portal triggers Welcome, Admin New Owner, and Application Received e
   const preview = await previewEmailTemplate(db as unknown as Database, baseBindings, "admin_contact_inquiry", EMAIL_EVENT_CATALOG.admin_contact_inquiry.sampleVars);
   assert.equal(preview.valid, true);
   assert.ok(preview.html.includes("INQ-9F31A2"));
+  assert.ok(preview.html.includes("priya@example.com"));
+
+  const supportInboxInquiry = await sendTemplatedEmail(
+    db as unknown as Database,
+    baseBindings,
+    {
+      to: ["support@imperiialco.tech"],
+      replyTo: "visitor@example.com",
+      templateKey: "admin_contact_inquiry",
+      variables: {
+        ownerName: "Rohan",
+        ownerEmail: "visitor@example.com",
+        subject: "Need Website Redesign",
+        reason: "Requested service: UI/UX Design\n\nLooking for a redesign.",
+        submissionReference: "INQ-TEST01",
+        dashboardUrl: "https://imperiialco.tech/admin/website/inquiries",
+      },
+    },
+    { provider },
+  );
+  assert.equal(supportInboxInquiry.ok, true);
+  const lastSupportEmail = provider.sent[provider.sent.length - 1];
+  assert.equal(lastSupportEmail?.to[0], "support@imperiialco.tech");
+  assert.equal(lastSupportEmail?.replyTo, "visitor@example.com");
+  assert.ok(lastSupportEmail?.text.includes("UI/UX Design"));
 
   const adminNotify = await sendAdminNotificationEmail(
     db as unknown as Database,

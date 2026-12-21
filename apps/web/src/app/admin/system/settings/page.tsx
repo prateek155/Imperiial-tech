@@ -16,7 +16,7 @@ type SystemSettings = {
 const defaults: SystemSettings = {
   maintenanceMode: false,
   allowOwnerRegistrations: true,
-  supportEmail: "hello@imperiial.tech",
+  supportEmail: "support@imperiialco.tech",
   cityDefaultView: "3d",
   auditRetentionDays: 365,
 };

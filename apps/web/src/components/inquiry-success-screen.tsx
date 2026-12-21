@@ -2,6 +2,7 @@
 
 import { ArrowRight, CheckCircle2, Clock, Mail, RefreshCw, ShieldCheck } from "lucide-react";
 import Link from "next/link";
+import { siteConfig } from "@/config/site";
 
 export type InquirySuccessDetails = {
   referenceId: string;
@@ -99,8 +100,8 @@ export function InquirySuccessScreen({
             </Link>
           </>
         )}
-        <a href="mailto:hello@imperiial.tech" className="inq-mail-link">
-          <Mail size={14} /> hello@imperiial.tech
+        <a href={`mailto:${siteConfig.email}`} className="inq-mail-link">
+          <Mail size={14} /> {siteConfig.email}
         </a>
       </div>
     </div>

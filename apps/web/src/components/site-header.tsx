@@ -1,12 +1,11 @@
 "use client";
 
-import { ArrowRight, ArrowUpRight, ChevronDown, Code2, Cpu, Layers, Mail, Menu, Palette, Sparkles, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Code2, Cpu, Layers, Menu, Palette, Sparkles, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { BrandMark } from "@/components/brand-logo";
 import { dispatchOpenPreviewModal } from "@/components/free-homepage-popup";
-import { siteConfig } from "@/config/site";
 import { navigationItems, type NavigationItem } from "@/data/corporate-site";
 
 export type HeaderServiceItem = {
@@ -48,11 +47,9 @@ export function SiteHeader({
   const [menuOpen, setMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<DropdownKind | null>(null);
   const [mobileAccordion, setMobileAccordion] = useState<DropdownKind | null>(null);
-  const [headerHidden, setHeaderHidden] = useState(false);
   const [headerScrolled, setHeaderScrolled] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const lastScrollY = useRef(0);
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -67,17 +64,10 @@ export function SiteHeader({
       }
     }
     function handleScroll() {
-      const y = window.scrollY;
-      setHeaderScrolled(y > 16);
-      const keepVisible = pathname.startsWith("/startup-hub/explore") || menuOpen || openDropdown !== null;
-      if (!keepVisible && y > 130 && y > lastScrollY.current) {
-        setHeaderHidden(true);
-      } else {
-        setHeaderHidden(false);
-      }
-      lastScrollY.current = y;
+      setHeaderScrolled(window.scrollY > 32);
     }
 
+    handleScroll();
     window.addEventListener("keydown", handleKeyDown);
     window.addEventListener("mousedown", handlePointerDown);
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -86,7 +76,7 @@ export function SiteHeader({
       window.removeEventListener("mousedown", handlePointerDown);
       window.removeEventListener("scroll", handleScroll);
     };
-  }, [menuOpen, openDropdown, pathname]);
+  }, []);
 
   useEffect(() => {
     if (typeof window !== "undefined" && !window.location.hash) {
@@ -112,7 +102,6 @@ export function SiteHeader({
 
   function openMenu(kind: DropdownKind) {
     cancelScheduledClose();
-    setHeaderHidden(false);
     setOpenDropdown(kind);
   }
 
@@ -138,24 +127,23 @@ export function SiteHeader({
 
   return (
     <header
-      className={`site-header ws-header ${headerHidden ? "is-hidden" : ""} ${headerScrolled ? "is-scrolled" : ""}`}
+      className={`site-header ws-header ${headerScrolled ? "is-scrolled" : ""}`}
       ref={headerRef}
       onMouseLeave={scheduleClose}
     >
-      <div className="container nav-inner">
-        <div className="ws-brand-cluster">
-          <Link
-            className="brand"
-            href="/"
-            aria-label="Imperiial.tech homepage"
-            onClick={(event) => handleTopLinkClick("/", event)}
-          >
-            <BrandMark />
-            <span className="brand-name">imperiial<span>.tech</span></span>
-          </Link>
-          <span className="ws-brand-sep" aria-hidden="true" />
-          <span className="ws-brand-tagline">PRODUCTS &amp; PLATFORMS</span>
-        </div>
+      <div className="ws-header-shell">
+        <div className="nav-inner ws-header-inner">
+          <div className="ws-brand-cluster">
+            <Link
+              className="brand"
+              href="/"
+              aria-label="Imperiial.tech homepage"
+              onClick={(event) => handleTopLinkClick("/", event)}
+            >
+              <BrandMark />
+              <span className="brand-name">imperiial<span>.tech</span></span>
+            </Link>
+          </div>
 
         <nav className="desktop-nav" aria-label="Primary navigation">
           {items.map((item) => {
@@ -206,10 +194,6 @@ export function SiteHeader({
         </nav>
 
         <div className="nav-actions">
-          <a className="ws-header-mail" href={`mailto:${siteConfig.email}`}>
-            <Mail size={14} aria-hidden="true" />
-            <span>{siteConfig.email}</span>
-          </a>
           <Link
             className="ws-header-hub-pill"
             href="/startup-hub"
@@ -243,6 +227,7 @@ export function SiteHeader({
           >
             {menuOpen ? <X aria-hidden="true" size={22} /> : <Menu aria-hidden="true" size={22} />}
           </button>
+        </div>
         </div>
       </div>
 

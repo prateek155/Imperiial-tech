@@ -74,6 +74,7 @@ export type SendTemplatedEmailInput = {
   to: string | string[];
   templateKey: EmailTemplateKey;
   variables: Record<string, string | number | boolean | null | undefined>;
+  replyTo?: string | undefined;
   idempotencyKey?: string | undefined;
   adminUserId?: string | null | undefined;
   requestId?: string | undefined;
@@ -143,11 +144,11 @@ export async function getEmailSettings(database: Database, bindings: Bindings): 
   const fromAddress =
     validateEmailAddress(stored.fromAddress) ??
     validateEmailAddress(bindings.EMAIL_FROM_ADDRESS) ??
-    "noreply@imperiial.tech";
+    "noreply@imperiialco.tech";
   const replyTo =
     validateEmailAddress(stored.replyTo) ??
     validateEmailAddress(bindings.EMAIL_REPLY_TO) ??
-    "support@imperiial.tech";
+    "support@imperiialco.tech";
 
   const storedAdmins = parseRecipientList(stored.adminRecipients);
   const envAdmins = parseRecipientList(bindings.ADMIN_NOTIFICATION_EMAIL);
@@ -478,10 +479,11 @@ export async function sendTemplatedEmail(
       continue;
     }
 
+    const resolvedReplyTo = (input.replyTo ? validateEmailAddress(input.replyTo) : null) ?? settings.replyTo;
     const outcome = await provider.send({
       from: `${settings.fromName} <${settings.fromAddress}>`,
       to: [recipient],
-      replyTo: settings.replyTo,
+      replyTo: resolvedReplyTo,
       subject: rendered.subject,
       html: rendered.html,
       text: rendered.text,

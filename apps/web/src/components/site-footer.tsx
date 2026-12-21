@@ -39,7 +39,7 @@ export function SiteFooter({
         <div className={`footer-main ${configuredColumns.length ? "has-managed-footer" : ""}`}>
           <div className="footer-brand-block">
             <Link className="brand footer-brand" href="/" aria-label="Imperiial.tech home">
-              <BrandLockup width={164} />
+              <BrandLockup width={136} />
             </Link>
             <p>{footerDescription}</p>
             <div className="ws-footer-cta-row">
@@ -109,11 +109,11 @@ export function SiteFooter({
         </div>
 
         <div className="ws-footer-watermark" aria-hidden="true">
-          imperiial<span>.tech</span>
+          imperiial<span> msme registered</span>
         </div>
 
         <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} {siteConfig.name}</p>
+          <p>© {new Date().getFullYear()} Imperiial · MSME Registered</p>
           <LiveFooterClock />
           <div className="footer-legal">
             <Link href="/privacy">Privacy</Link>

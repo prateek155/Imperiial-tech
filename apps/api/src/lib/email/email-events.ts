@@ -48,7 +48,7 @@ export const EMAIL_EVENT_CATALOG: Record<EmailTemplateKey, EmailEventDefinition>
     sampleVars: {
       ownerName: "Aarav Mehta",
       dashboardUrl: "https://imperiial.tech/startup-hub/portal",
-      supportEmail: "support@imperiial.tech",
+      supportEmail: "support@imperiialco.tech",
     },
   },
   password_reset: {
@@ -61,7 +61,7 @@ export const EMAIL_EVENT_CATALOG: Record<EmailTemplateKey, EmailEventDefinition>
     sampleVars: {
       ownerName: "Aarav Mehta",
       dashboardUrl: "https://imperiial.tech/startup-hub/portal",
-      supportEmail: "support@imperiial.tech",
+      supportEmail: "support@imperiialco.tech",
     },
   },
   security_alert: {
@@ -76,7 +76,7 @@ export const EMAIL_EVENT_CATALOG: Record<EmailTemplateKey, EmailEventDefinition>
       securityAction: "New verified portal sign-in",
       timestampUtc: "2026-12-14 18:00 UTC",
       dashboardUrl: "https://imperiial.tech/startup-hub/portal",
-      supportEmail: "support@imperiial.tech",
+      supportEmail: "support@imperiialco.tech",
     },
   },
   startup_application_received: {
@@ -91,7 +91,7 @@ export const EMAIL_EVENT_CATALOG: Record<EmailTemplateKey, EmailEventDefinition>
       startupName: "Orbit Telemetry",
       applicationStatus: "PENDING",
       dashboardUrl: "https://imperiial.tech/startup-hub/portal",
-      supportEmail: "support@imperiial.tech",
+      supportEmail: "support@imperiialco.tech",
     },
   },
   startup_under_review: {
@@ -106,7 +106,7 @@ export const EMAIL_EVENT_CATALOG: Record<EmailTemplateKey, EmailEventDefinition>
       startupName: "Orbit Telemetry",
       applicationStatus: "PENDING",
       dashboardUrl: "https://imperiial.tech/startup-hub/portal",
-      supportEmail: "support@imperiial.tech",
+      supportEmail: "support@imperiialco.tech",
     },
   },
   startup_info_requested: {
@@ -122,7 +122,7 @@ export const EMAIL_EVENT_CATALOG: Record<EmailTemplateKey, EmailEventDefinition>
       applicationStatus: "INFO_REQUESTED",
       reviewNotes: "Please share your verified product URL and founder overview.",
       dashboardUrl: "https://imperiial.tech/startup-hub/portal",
-      supportEmail: "support@imperiial.tech",
+      supportEmail: "support@imperiialco.tech",
     },
   },
   startup_approved: {
@@ -138,7 +138,7 @@ export const EMAIL_EVENT_CATALOG: Record<EmailTemplateKey, EmailEventDefinition>
       applicationStatus: "APPROVED",
       reviewNotes: "Approved for Technology District allocation.",
       dashboardUrl: "https://imperiial.tech/startup-hub/portal",
-      supportEmail: "support@imperiial.tech",
+      supportEmail: "support@imperiialco.tech",
     },
   },
   startup_rejected: {
@@ -154,7 +154,7 @@ export const EMAIL_EVENT_CATALOG: Record<EmailTemplateKey, EmailEventDefinition>
       applicationStatus: "REJECTED",
       reviewNotes: "Company verification criteria were not met at this time.",
       dashboardUrl: "https://imperiial.tech/startup-hub/portal",
-      supportEmail: "support@imperiial.tech",
+      supportEmail: "support@imperiialco.tech",
     },
   },
   startup_published: {
@@ -169,7 +169,7 @@ export const EMAIL_EVENT_CATALOG: Record<EmailTemplateKey, EmailEventDefinition>
       startupName: "Orbit Telemetry",
       applicationStatus: "APPROVED",
       dashboardUrl: "https://imperiial.tech/startup/orbit-telemetry",
-      supportEmail: "support@imperiial.tech",
+      supportEmail: "support@imperiialco.tech",
     },
   },
   startup_status_changed: {
@@ -184,7 +184,7 @@ export const EMAIL_EVENT_CATALOG: Record<EmailTemplateKey, EmailEventDefinition>
       startupName: "Orbit Telemetry",
       applicationStatus: "REACTIVATED",
       dashboardUrl: "https://imperiial.tech/startup-hub/portal",
-      supportEmail: "support@imperiial.tech",
+      supportEmail: "support@imperiialco.tech",
     },
   },
   plot_requested: {
@@ -200,7 +200,7 @@ export const EMAIL_EVENT_CATALOG: Record<EmailTemplateKey, EmailEventDefinition>
       plotNumber: "TECH-04",
       districtName: "Technology District",
       dashboardUrl: "https://imperiial.tech/startup-hub/portal",
-      supportEmail: "support@imperiial.tech",
+      supportEmail: "support@imperiialco.tech",
     },
   },
   plot_assigned: {
@@ -217,7 +217,7 @@ export const EMAIL_EVENT_CATALOG: Record<EmailTemplateKey, EmailEventDefinition>
       districtName: "Technology District",
       buildingName: "Glass Skyscraper",
       dashboardUrl: "https://imperiial.tech/startup-hub/portal",
-      supportEmail: "support@imperiial.tech",
+      supportEmail: "support@imperiialco.tech",
     },
   },
   plot_released: {
@@ -233,7 +233,7 @@ export const EMAIL_EVENT_CATALOG: Record<EmailTemplateKey, EmailEventDefinition>
       plotNumber: "TECH-04",
       reviewNotes: "Plot released by City Manager for reallocation.",
       dashboardUrl: "https://imperiial.tech/startup-hub/portal",
-      supportEmail: "support@imperiial.tech",
+      supportEmail: "support@imperiialco.tech",
     },
   },
   building_submitted: {
@@ -248,7 +248,7 @@ export const EMAIL_EVENT_CATALOG: Record<EmailTemplateKey, EmailEventDefinition>
       startupName: "Orbit Telemetry",
       buildingName: "ORBIT HQ",
       dashboardUrl: "https://imperiial.tech/startup-hub/portal",
-      supportEmail: "support@imperiial.tech",
+      supportEmail: "support@imperiialco.tech",
     },
   },
   building_approved: {
@@ -263,7 +263,7 @@ export const EMAIL_EVENT_CATALOG: Record<EmailTemplateKey, EmailEventDefinition>
       startupName: "Orbit Telemetry",
       buildingName: "ORBIT HQ",
       dashboardUrl: "https://imperiial.tech/startup-hub/explore",
-      supportEmail: "support@imperiial.tech",
+      supportEmail: "support@imperiialco.tech",
     },
   },
   building_rejected: {
@@ -279,7 +279,7 @@ export const EMAIL_EVENT_CATALOG: Record<EmailTemplateKey, EmailEventDefinition>
       buildingName: "ORBIT HQ",
       reviewNotes: "Please use high-contrast legible lettering on the nameboard.",
       dashboardUrl: "https://imperiial.tech/startup-hub/portal",
-      supportEmail: "support@imperiial.tech",
+      supportEmail: "support@imperiialco.tech",
     },
   },
   contact_confirmation: {
@@ -294,7 +294,7 @@ export const EMAIL_EVENT_CATALOG: Record<EmailTemplateKey, EmailEventDefinition>
       subject: "Enterprise SaaS Partnership",
       submissionReference: "INQ-9F31A2",
       dashboardUrl: "https://imperiial.tech",
-      supportEmail: "support@imperiial.tech",
+      supportEmail: "support@imperiialco.tech",
     },
   },
   admin_new_owner: {
@@ -308,7 +308,7 @@ export const EMAIL_EVENT_CATALOG: Record<EmailTemplateKey, EmailEventDefinition>
       ownerName: "Aarav Mehta",
       ownerEmail: "founder@orbit.example",
       dashboardUrl: "https://imperiial.tech/admin/hub/owners",
-      supportEmail: "support@imperiial.tech",
+      supportEmail: "support@imperiialco.tech",
     },
   },
   admin_new_application: {
@@ -323,7 +323,7 @@ export const EMAIL_EVENT_CATALOG: Record<EmailTemplateKey, EmailEventDefinition>
       applicationStatus: "PENDING",
       districtName: "Technology District",
       dashboardUrl: "https://imperiial.tech/admin/hub/applications",
-      supportEmail: "support@imperiial.tech",
+      supportEmail: "support@imperiialco.tech",
     },
   },
   admin_building_submitted: {
@@ -337,7 +337,7 @@ export const EMAIL_EVENT_CATALOG: Record<EmailTemplateKey, EmailEventDefinition>
       startupName: "Orbit Telemetry",
       buildingName: "ORBIT HQ",
       dashboardUrl: "https://imperiial.tech/admin/hub/startups",
-      supportEmail: "support@imperiial.tech",
+      supportEmail: "support@imperiialco.tech",
     },
   },
   admin_contact_inquiry: {
@@ -345,14 +345,16 @@ export const EMAIL_EVENT_CATALOG: Record<EmailTemplateKey, EmailEventDefinition>
     eventName: "admin.contact_inquiry",
     label: "Admin Alert: New Contact Inquiry",
     audience: "admin",
-    description: "Alerts configured administrators when a visitor submits the corporate contact form.",
+    description: "Alerts configured support and admin recipients when a visitor submits an inquiry.",
     requiredVars: ["ownerName", "subject", "submissionReference", "dashboardUrl", "supportEmail"],
     sampleVars: {
       ownerName: "Priya Nair",
+      ownerEmail: "priya@example.com",
       subject: "Enterprise SaaS Partnership",
+      reason: "Requested service: SaaS Product Development. We would like to discuss building our multi-role platform.",
       submissionReference: "INQ-9F31A2",
       dashboardUrl: "https://imperiial.tech/admin/website/inquiries",
-      supportEmail: "support@imperiial.tech",
+      supportEmail: "support@imperiialco.tech",
     },
   },
   admin_system_alert: {
@@ -366,7 +368,7 @@ export const EMAIL_EVENT_CATALOG: Record<EmailTemplateKey, EmailEventDefinition>
       securityAction: "Email configuration updated by administrator",
       timestampUtc: "2026-12-14 18:00 UTC",
       dashboardUrl: "https://imperiial.tech/admin/email",
-      supportEmail: "support@imperiial.tech",
+      supportEmail: "support@imperiialco.tech",
     },
   },
 };

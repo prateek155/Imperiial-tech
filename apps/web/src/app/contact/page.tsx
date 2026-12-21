@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowUpRight, Mail } from "lucide-react";
+import Image from "next/image";
 import { ContactForm } from "@/components/contact-form";
-import { PageIntro } from "@/components/page-intro";
-import { PageFeaturedImage } from "@/components/page-featured-image";
 import { siteConfig } from "@/config/site";
 import { cmsRobots, fallbackServices, getPublicPage, getPublicServices, publicPageCopy } from "@/lib/public-cms";
 
@@ -22,34 +21,36 @@ export default async function ContactPage() {
   }));
 
   return (
-    <>
-      <PageIntro eyebrow={copy.eyebrow} title={page?.title ?? copy.title} description={page?.description || copy.description} />
-      <PageFeaturedImage src={page?.featuredImageUrl} alt={page?.title ?? copy.title} />
-      <section className="section-block contact-page-section">
-        <div className="container contact-layout">
-          <aside className="contact-sidebar">
-            <p className="eyebrow">Let’s start with the details</p>
-            <h2>{copy.sideTitle}</h2>
-            <p>{copy.sideDescription}</p>
-            <a className="contact-email-card" href={`mailto:${siteConfig.email}`}>
-              <span className="contact-email-icon"><Mail aria-hidden="true" size={19} /></span>
-              <span><small>Email</small><strong>{siteConfig.email}</strong></span>
-              <ArrowUpRight aria-hidden="true" size={18} />
-            </a>
-            <div className="contact-expectation">
-              <span className="eyebrow">What helps</span>
-              <p>A short description of the idea, who it is for and what you are hoping to work through.</p>
-            </div>
-          </aside>
-          <div className="contact-form-panel">
-            <div className="form-panel-heading">
-              <h2>Send an inquiry</h2>
-              <p>Fields marked with * are required. Phone number and service selection are optional.</p>
-            </div>
-            <ContactForm services={serviceOptions} />
+    <section className="section-block contact-page-section">
+      <div className="container contact-layout is-reversed">
+        <div className="contact-form-panel">
+          <div className="form-panel-heading">
+            <h1>Send an inquiry</h1>
+            <p>Fields marked with * are required. Phone number and service selection are optional.</p>
           </div>
+          <ContactForm services={serviceOptions} />
         </div>
-      </section>
-    </>
+
+        <aside className="contact-sidebar is-hero-card">
+          <span className="eyebrow">{copy.eyebrow || "Contact"}</span>
+          <h2>{page?.title ?? copy.title}</h2>
+          <p className="contact-sidebar-lead">{page?.description || copy.description}</p>
+          {page?.featuredImageUrl ? (
+            <div className="contact-side-thumb">
+              <Image src={page.featuredImageUrl} alt={page.title ?? copy.title} fill sizes="(max-width: 960px) 100vw, 420px" unoptimized />
+            </div>
+          ) : null}
+          <a className="contact-email-card" href={`mailto:${siteConfig.email}`}>
+            <span className="contact-email-icon"><Mail aria-hidden="true" size={19} /></span>
+            <span><small>Email</small><strong>{siteConfig.email}</strong></span>
+            <ArrowUpRight aria-hidden="true" size={18} />
+          </a>
+          <div className="contact-expectation">
+            <span className="eyebrow">What helps</span>
+            <p>A short description of the idea, who it is for and what you are hoping to work through.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
   );
 }

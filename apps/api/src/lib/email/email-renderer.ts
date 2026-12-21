@@ -21,7 +21,7 @@ export function renderEmailTemplate(
   siteOrigin = "https://imperiial.tech",
 ): RenderedEmail {
   const safeVars: Record<string, string> = {
-    supportEmail: "support@imperiial.tech",
+    supportEmail: "support@imperiialco.tech",
     dashboardUrl: siteOrigin,
     ...variables,
   };

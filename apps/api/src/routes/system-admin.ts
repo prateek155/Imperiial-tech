@@ -41,7 +41,7 @@ const updateRolePermissionsSchema = z.object({
 const systemSettingsSchema = z.object({
   maintenanceMode: z.boolean().default(false),
   allowOwnerRegistrations: z.boolean().default(true),
-  supportEmail: z.string().trim().email().max(254).default("hello@imperiial.tech"),
+  supportEmail: z.string().trim().email().max(254).default("support@imperiialco.tech"),
   cityDefaultView: z.enum(["3d", "map", "list"]).default("3d"),
   auditRetentionDays: z.number().int().min(30).max(3650).default(365),
 }).strict();

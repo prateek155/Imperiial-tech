@@ -25,7 +25,8 @@ import {
 import type { AdminPermissionKey } from "@imperiial/types";
 import type { ApiEnv } from "../env";
 import { auditAdminRequest, getDatabase, requireAdmin, requirePermission } from "../lib/admin-access";
-import { dispatchEmailBackground, sendAdminNotificationEmail, sendTemplatedEmail } from "../lib/email/email-service";
+import { dispatchEmailBackground, getEmailSettings, sendTemplatedEmail } from "../lib/email/email-service";
+import { validateEmailAddress } from "../lib/email/email-validation";
 import { isRequestOriginAllowed } from "../lib/http";
 import { fileExtensionForMime, verifyMediaSignature } from "../lib/media-validation";
 import { createR2PresignedUrl, getPublicMediaUrl, getR2Config } from "../lib/r2";
@@ -1042,6 +1043,9 @@ publicCmsRoutes.post("/contact", async (context) => {
     if (created?.id) {
       const submissionReference = `INQ-${created.id.slice(0, 8).toUpperCase()}`;
       const siteOrigin = context.env.PUBLIC_WEB_ORIGIN || context.env.ADMIN_WEB_ORIGIN || "https://imperiial.tech";
+      const emailSettings = await getEmailSettings(database, context.env ?? {});
+      const supportMailbox = validateEmailAddress(emailSettings.replyTo) ?? "support@imperiialco.tech";
+      const inquiryRecipients = Array.from(new Set([supportMailbox, ...emailSettings.adminRecipients]));
       await dispatchEmailBackground(context, Promise.all([
         sendTemplatedEmail(database, context.env ?? {}, {
           to: parsed.data.email,
@@ -1054,11 +1058,15 @@ publicCmsRoutes.post("/contact", async (context) => {
           },
           idempotencyKey: `contact:confirm:${created.id}`,
         }),
-        sendAdminNotificationEmail(database, context.env ?? {}, {
+        sendTemplatedEmail(database, context.env ?? {}, {
+          to: inquiryRecipients,
+          replyTo: parsed.data.email,
           templateKey: "admin_contact_inquiry",
           variables: {
             ownerName: parsed.data.name,
+            ownerEmail: parsed.data.email,
             subject: parsed.data.subject,
+            reason: storedMessage,
             submissionReference,
             dashboardUrl: `${siteOrigin.replace(/\/$/, "")}/admin/website/inquiries`,
           },

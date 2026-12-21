@@ -109,69 +109,73 @@ export function ContactForm({ services = [] }: { services?: ContactServiceOption
       onSubmit={handleSubmit}
       noValidate
     >
-      <div className="form-field">
-        <label htmlFor="name">Your name *</label>
-        <input
-          aria-describedby={errorFor("name")}
-          aria-invalid={Boolean(errors.name)}
-          autoComplete="name"
-          id="name"
-          maxLength={100}
-          name="name"
-          placeholder="Name"
-          required
-        />
-        {errors.name ? <p className="field-error" id="name-error">{errors.name}</p> : null}
+      <div className="contact-form-row">
+        <div className="form-field">
+          <label htmlFor="name">Your name *</label>
+          <input
+            aria-describedby={errorFor("name")}
+            aria-invalid={Boolean(errors.name)}
+            autoComplete="name"
+            id="name"
+            maxLength={100}
+            name="name"
+            placeholder="Name"
+            required
+          />
+          {errors.name ? <p className="field-error" id="name-error">{errors.name}</p> : null}
+        </div>
+
+        <div className="form-field">
+          <label htmlFor="email">Email address *</label>
+          <input
+            aria-describedby={errorFor("email")}
+            aria-invalid={Boolean(errors.email)}
+            autoComplete="email"
+            id="email"
+            maxLength={254}
+            name="email"
+            placeholder="you@example.com"
+            required
+            type="email"
+          />
+          {errors.email ? <p className="field-error" id="email-error">{errors.email}</p> : null}
+        </div>
       </div>
 
-      <div className="form-field">
-        <label htmlFor="email">Email address *</label>
-        <input
-          aria-describedby={errorFor("email")}
-          aria-invalid={Boolean(errors.email)}
-          autoComplete="email"
-          id="email"
-          maxLength={254}
-          name="email"
-          placeholder="you@example.com"
-          required
-          type="email"
-        />
-        {errors.email ? <p className="field-error" id="email-error">{errors.email}</p> : null}
-      </div>
+      <div className="contact-form-row">
+        <div className="form-field">
+          <label htmlFor="phone">Phone number <span className="field-optional">(optional)</span></label>
+          <input
+            aria-describedby={errorFor("phone")}
+            aria-invalid={Boolean(errors.phone)}
+            autoComplete="tel"
+            id="phone"
+            maxLength={32}
+            name="phone"
+            placeholder="+91 98765 43210"
+            type="tel"
+          />
+          {errors.phone ? <p className="field-error" id="phone-error">{errors.phone}</p> : null}
+        </div>
 
-      <div className="form-field">
-        <label htmlFor="phone">Phone number <span className="field-optional">(optional)</span></label>
-        <input
-          aria-describedby={errorFor("phone")}
-          aria-invalid={Boolean(errors.phone)}
-          autoComplete="tel"
-          id="phone"
-          maxLength={32}
-          name="phone"
-          placeholder="+91 98765 43210"
-          type="tel"
-        />
-        {errors.phone ? <p className="field-error" id="phone-error">{errors.phone}</p> : null}
-      </div>
-
-      <div className="form-field">
-        <label htmlFor="service">Service needed <span className="field-optional">(optional)</span></label>
-        <select
-          aria-describedby={errorFor("service")}
-          aria-invalid={Boolean(errors.service)}
-          defaultValue=""
-          id="service"
-          name="service"
-        >
-          <option value="">Select a service (optional)</option>
-          {services.map((service) => (
-            <option key={service.id} value={service.name}>
-              {service.name}
-            </option>
-          ))}
-        </select>
-        {errors.service ? <p className="field-error" id="service-error">{errors.service}</p> : null}
+        <div className="form-field">
+          <label htmlFor="service">Service needed <span className="field-optional">(optional)</span></label>
+          <select
+            aria-describedby={errorFor("service")}
+            aria-invalid={Boolean(errors.service)}
+            defaultValue=""
+            id="service"
+            name="service"
+          >
+            <option value="">Select a service (optional)</option>
+            {services.map((service) => (
+              <option key={service.id} value={service.name}>
+                {service.name}
+              </option>
+            ))}
+          </select>
+          {errors.service ? <p className="field-error" id="service-error">{errors.service}</p> : null}
+        </div>
       </div>
 
       <div className="form-field">
@@ -198,7 +202,7 @@ export function ContactForm({ services = [] }: { services?: ContactServiceOption
           name="message"
           placeholder="A few details about your idea, goals or questions…"
           required
-          rows={6}
+          rows={4}
         />
         {errors.message ? <p className="field-error" id="message-error">{errors.message}</p> : null}
       </div>

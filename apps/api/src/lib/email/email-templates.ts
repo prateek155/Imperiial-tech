@@ -362,17 +362,19 @@ export const DEFAULT_EMAIL_TEMPLATES: Record<EmailTemplateKey, EmailTemplateDefi
   admin_contact_inquiry: {
     key: "admin_contact_inquiry",
     enabled: true,
-    subject: "[Admin] New contact inquiry ({{submissionReference}}): {{subject}}",
-    preheader: "A visitor submitted the corporate contact form.",
+    subject: "[Inquiry] {{submissionReference}}: {{subject}}",
+    preheader: "New inquiry from {{ownerName}} ({{ownerEmail}}).",
     eyebrow: "CONTACT INQUIRY",
     heading: "New inquiry from {{ownerName}}",
     bodyParagraphs: [
-      "{{ownerName}} submitted a contact inquiry titled \"{{subject}}\" (Ref: {{submissionReference}}).",
-      "Sign in to the Admin Control Center to read the full message and update status.",
+      "{{ownerName}} ({{ownerEmail}}) submitted a contact inquiry titled \"{{subject}}\" (Ref: {{submissionReference}}).",
+      "Message details: {{reason}}",
+      "Reply directly to this email or open the Admin Control Center to manage inquiry status.",
     ],
     ctaLabel: "View Inquiry",
     detailLabels: [
       { label: "Sender", variable: "ownerName" },
+      { label: "Sender Email", variable: "ownerEmail" },
       { label: "Reference", variable: "submissionReference" },
       { label: "Subject", variable: "subject" },
     ],
