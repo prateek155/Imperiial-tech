@@ -7,6 +7,8 @@ import { useEffect, useRef, useState } from "react";
 import { BrandMark } from "@/components/brand-logo";
 import { dispatchOpenPreviewModal } from "@/components/free-homepage-popup";
 import { navigationItems, type NavigationItem } from "@/data/corporate-site";
+import { programHref, type ProgramConfig } from "@/lib/programs";
+import { useLivePrograms } from "@/components/use-live-programs";
 
 export type HeaderServiceItem = {
   id: string;
@@ -38,12 +40,15 @@ export function SiteHeader({
   items = navigationItems,
   services = [],
   products = [],
+  programs = [],
 }: {
   items?: NavigationItem[];
   services?: HeaderServiceItem[];
   products?: HeaderProductItem[];
+  programs?: ProgramConfig[];
 }) {
   const pathname = usePathname();
+  const livePrograms = useLivePrograms(programs);
   const [menuOpen, setMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<DropdownKind | null>(null);
   const [mobileAccordion, setMobileAccordion] = useState<DropdownKind | null>(null);
@@ -191,6 +196,24 @@ export function SiteHeader({
               </Link>
             );
           })}
+          {livePrograms
+            .filter((program) => program.enabled)
+            .map((program) => {
+              const href = programHref(program.slug);
+              const active = pathname === href;
+              return (
+                <Link
+                  aria-current={active ? "page" : undefined}
+                  className={active ? "nav-link nav-program-link is-active" : "nav-link nav-program-link"}
+                  href={href}
+                  key={program.slug}
+                  onMouseEnter={() => setOpenDropdown(null)}
+                  onClick={(event) => handleTopLinkClick(href, event)}
+                >
+                  {program.ctaLabel}
+                </Link>
+              );
+            })}
         </nav>
 
         <div className="nav-actions">
@@ -510,6 +533,24 @@ export function SiteHeader({
             </Link>
           );
         })}
+        {livePrograms
+          .filter((program) => program.enabled)
+          .map((program) => {
+            const href = programHref(program.slug);
+            const active = pathname === href;
+            return (
+              <Link
+                aria-current={active ? "page" : undefined}
+                className={active ? "mobile-nav-link is-active" : "mobile-nav-link"}
+                href={href}
+                key={program.slug}
+                onClick={(event) => handleTopLinkClick(href, event)}
+              >
+                {program.ctaLabel}
+                <ArrowUpRight aria-hidden="true" size={16} />
+              </Link>
+            );
+          })}
         <button
           type="button"
           className="ws-pill-primary is-full"

@@ -4,11 +4,13 @@ import "./globals.css";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { FreeHomepagePopup } from "@/components/free-homepage-popup";
+import { ProgramFloatingButtons } from "@/components/program-floating-buttons";
 import { siteConfig } from "@/config/site";
 import {
   fallbackProducts,
   fallbackServices,
   getPublicProducts,
+  getPublicPrograms,
   getPublicServices,
   getPublicSiteBundle,
   publicNavigation,
@@ -71,7 +73,12 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [bundle, cmsServices, cmsProducts] = await Promise.all([getPublicSiteBundle(), getPublicServices(), getPublicProducts()]);
+  const [bundle, cmsServices, cmsProducts, publicPrograms] = await Promise.all([
+    getPublicSiteBundle(),
+    getPublicServices(),
+    getPublicProducts(),
+    getPublicPrograms(),
+  ]);
   const footer = bundle.site.footer && typeof bundle.site.footer === "object" ? bundle.site.footer as Record<string, unknown> : {};
   const socialLinks = Array.isArray(footer.socialLinks)
     ? footer.socialLinks.filter((link): link is { label: string; href: string } => typeof link === "object" && link !== null && "label" in link && "href" in link && typeof link.label === "string" && typeof link.href === "string" && link.href.startsWith("https://"))
@@ -145,10 +152,12 @@ export default async function RootLayout({
           items={publicNavigation(bundle, "header")}
           services={headerServices}
           products={headerProducts}
+          programs={publicPrograms}
         />
         <main id="main-content" tabIndex={-1}>{children}</main>
         <SiteFooter navigation={publicNavigation(bundle, "footer")} footerColumns={footerColumns} serviceLinks={serviceLinks} productLinks={productLinks} footerDescription={footerDescription} socialLinks={socialLinks} />
         <FreeHomepagePopup services={serviceLinks.map((service) => ({ id: service.id, name: service.name }))} />
+        <ProgramFloatingButtons initialPrograms={publicPrograms} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: structuredData }}

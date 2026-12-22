@@ -8,6 +8,7 @@ import { cityAdminRoutes } from "./routes/city-admin";
 import { cmsRoutes, publicCmsRoutes } from "./routes/cms";
 import { emailAdminRoutes, webhookRoutes } from "./routes/email-admin";
 import { ownerPortalRoutes } from "./routes/owner-portal";
+import { programsAdminRoutes, programsApplyRoutes, programsPublicRoutes } from "./routes/programs";
 import { startupDiscoveryRoutes } from "./routes/startups";
 import { startupsAdminRoutes } from "./routes/startups-admin";
 import { systemAdminRoutes } from "./routes/system-admin";
@@ -45,6 +46,17 @@ app.use("/api/v1/contact", cors({
   ),
   allowMethods: ["POST", "OPTIONS"],
   allowHeaders: ["Content-Type", "X-Contact-Form"],
+  maxAge: 600,
+}));
+
+app.use("/api/v1/programs/*", cors({
+  origin: (origin, context) => matchAllowedOrigin(
+    origin,
+    context.env?.PUBLIC_WEB_ORIGIN || context.env?.ADMIN_WEB_ORIGIN,
+    "http://localhost:3000",
+  ),
+  allowMethods: ["POST", "OPTIONS"],
+  allowHeaders: ["Content-Type", "X-Program-Form"],
   maxAge: 600,
 }));
 
@@ -126,8 +138,11 @@ app.route("/api/v1/admin/city", cityAdminRoutes);
 app.route("/api/v1/admin/startups", startupsAdminRoutes);
 app.route("/api/v1/admin/system", systemAdminRoutes);
 app.route("/api/v1/admin/email", emailAdminRoutes);
+app.route("/api/v1/admin/programs", programsAdminRoutes);
 app.route("/api/v1/webhooks", webhookRoutes);
 app.route("/api/v1/owner", ownerPortalRoutes);
+app.route("/api/v1/programs", programsApplyRoutes);
+app.route("/api/v1/public/programs", programsPublicRoutes);
 app.route("/api/v1", publicCmsRoutes);
 app.route("/api/v1/public/startups", startupDiscoveryRoutes);
 

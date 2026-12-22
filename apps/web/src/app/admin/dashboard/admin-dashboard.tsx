@@ -3,7 +3,7 @@
 import type { AdminPermissionKey } from "@imperiial/types";
 import {
   Activity, Bell, BookOpen, Boxes, BriefcaseBusiness, Building2, ChevronDown,
-  ChevronRight, CircleHelp, FileText, Globe2, Image, KeyRound, Layers, LayoutDashboard,
+  ChevronRight, CircleHelp, FileText, Globe2, GraduationCap, Image, KeyRound, Layers, LayoutDashboard,
   LogOut, Mail, MapPin, Menu, Package, Palette, PanelsTopLeft, Rocket, Route,
   ScrollText, Settings2, Shield, ShieldCheck, Sparkles, UserCheck, Users, X,
   type LucideIcon,
@@ -85,6 +85,7 @@ const navigationGroups: NavGroup[] = [
       { label: "Navigation & Footer", icon: Globe2, permission: "navigation.manage", href: "/admin/website/navigation" },
       { label: "SEO Management", icon: Settings2, permission: "seo.manage", href: "/admin/website/seo" },
       { label: "Contact Inquiries", icon: Mail, permission: "inquiries.read", href: "/admin/website/inquiries" },
+      { label: "Programs & Hiring", icon: GraduationCap, permission: "website.read", href: "/admin/website/programs" },
     ],
   },
   {

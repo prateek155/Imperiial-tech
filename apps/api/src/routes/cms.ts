@@ -1,4 +1,4 @@
-import { and, count, desc, eq, gt, ilike, inArray, isNull, or } from "drizzle-orm";
+import { and, count, desc, eq, gt, ilike, inArray, isNull, notLike, or } from "drizzle-orm";
 import { Hono, type Context, type MiddlewareHandler } from "hono";
 import { z } from "zod";
 import {
@@ -948,7 +948,7 @@ cmsRoutes.get("/inquiries", requireAdmin, auditAdminRequest, requirePermission("
   const status = context.req.query("status");
   const search = context.req.query("q")?.trim().slice(0, 100);
   try {
-    const filters = [];
+    const filters = [notLike(contactSubmissions.subject, "[PROGRAM:%")];
     if (status && ["NEW", "IN_PROGRESS", "RESOLVED", "SPAM"].includes(status)) filters.push(eq(contactSubmissions.status, status as "NEW" | "IN_PROGRESS" | "RESOLVED" | "SPAM"));
     if (search) filters.push(or(ilike(contactSubmissions.name, `%${search}%`), ilike(contactSubmissions.email, `%${search}%`), ilike(contactSubmissions.subject, `%${search}%`)) as never);
     const rows = await getDatabase(context.env).select({

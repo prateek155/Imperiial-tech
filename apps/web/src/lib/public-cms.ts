@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { pageCopy } from "@/data/page-copy";
 import { navigationItems, products as staticProducts, services as staticServices } from "@/data/corporate-site";
+import type { ProgramConfig, ProgramPublicResponse, ProgramSlug } from "@/lib/programs";
 import type { Metadata } from "next";
 
 const REVALIDATE_SECONDS = 60;
@@ -297,6 +298,29 @@ export async function getPublicProduct(slug: string) {
 
 export function getPublicPortfolioProject(slug: string) {
   return getPublicData<CmsPortfolioProject | null>(`/public/content/portfolio/${encodeURIComponent(slug)}`, null);
+}
+
+export async function getPublicPrograms(): Promise<ProgramConfig[]> {
+  return getPublicData<ProgramConfig[]>("/public/programs", []);
+}
+
+export async function getPublicProgram(slug: ProgramSlug): Promise<ProgramPublicResponse | null> {
+  if (!apiBase) return null;
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+  try {
+    const response = await fetch(`${apiBase}/public/programs/${encodeURIComponent(slug)}`, {
+      cache: "no-store",
+      signal: controller.signal,
+    });
+    if (!response.ok) return null;
+    const payload = (await response.json()) as { success?: boolean; data?: ProgramPublicResponse };
+    return payload.success && payload.data ? payload.data : null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeoutId);
+  }
 }
 
 export function cmsRobots(value: string | null | undefined): Metadata["robots"] {

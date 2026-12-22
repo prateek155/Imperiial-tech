@@ -10,7 +10,7 @@
     "deploy": "wrangler deploy",
     "provision:super-admin": "tsx scripts/provision-super-admin.ts",
     "cms:seed": "tsx scripts/seed-cms.ts",
-    "test": "tsx --test tests/r2.test.ts tests/startups.test.ts tests/phase7-control-center.test.ts tests/phase8-9.test.ts tests/email-system.test.ts",
+    "test": "tsx --test tests/r2.test.ts tests/startups.test.ts tests/phase7-control-center.test.ts tests/phase8-9.test.ts tests/email-system.test.ts tests/programs.test.ts",
     "lint": "eslint src scripts tests",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.scripts.json && tsc --noEmit -p tsconfig.tests.json"
   },
