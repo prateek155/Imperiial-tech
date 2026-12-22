@@ -248,9 +248,9 @@ export function ProgramApplicationForm({
         {errors.motivation ? <small className="field-error">{errors.motivation}</small> : null}
       </label>
 
-      <button type="submit" className="btn-primary btn-dark btn-full" disabled={status === "submitting"}>
+      <button type="submit" className="ws-pill-primary is-full program-submit-btn" disabled={status === "submitting"}>
         <span>{status === "submitting" ? "Submitting Application…" : `Submit ${programTitle} Application`}</span>
-        <span className="btn-arrow-circle" aria-hidden="true">
+        <span className="ws-arrow-circle" aria-hidden="true">
           <ArrowUpRight size={15} />
         </span>
       </button>

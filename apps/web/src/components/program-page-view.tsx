@@ -64,11 +64,13 @@ export function ProgramPageView({
               Our team regularly opens new cohorts. You can check back soon or reach out to us via the Contact page for future openings.
             </p>
             <div className="program-closed-actions">
-              <Link href="/" className="btn-primary btn-dark">
+              <Link href="/" className="ws-pill-primary">
                 <span>Back to Homepage</span>
-                <ArrowRight size={15} />
+                <span className="ws-arrow-circle" aria-hidden="true">
+                  <ArrowRight size={14} />
+                </span>
               </Link>
-              <Link href="/contact" className="btn-secondary">
+              <Link href="/contact" className="program-btn-outline">
                 <span>Contact Us</span>
               </Link>
             </div>
@@ -88,13 +90,13 @@ export function ProgramPageView({
             <p className="program-lead">{program.summary}</p>
             <p className="program-description">{program.description}</p>
             <div className="program-hero-cta">
-              <a href="#apply" className="btn-primary btn-dark">
+              <a href="#apply" className="ws-pill-primary program-hero-btn">
                 <span>Apply Now</span>
-                <span className="btn-arrow-circle" aria-hidden="true">
+                <span className="ws-arrow-circle" aria-hidden="true">
                   <ArrowDownRight size={15} />
                 </span>
               </a>
-              <Link href="/services" className="btn-secondary">
+              <Link href="/services" className="program-btn-outline">
                 <span>Explore Imperiial Services</span>
               </Link>
             </div>

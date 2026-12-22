@@ -3282,6 +3282,52 @@ a.admin-nav-item:hover { background: #121e2e; color: #e3ebf7; }
   align-items: center;
 }
 
+.program-hero-btn {
+  padding: 0.72rem 1.25rem;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.program-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.88rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.program-btn-outline:hover {
+  border-color: #2563eb;
+  background: #f8fafc;
+}
+
+.program-submit-btn {
+  padding: 0.88rem 1.35rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-top: 0.35rem;
+  box-shadow: 0 12px 30px rgba(37, 99, 235, 0.36);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+}
+
+.program-submit-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 36px rgba(0, 180, 230, 0.34);
+}
+
+.program-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
 .program-details-band {
   background: #ffffff;
   color: #0a1020;
