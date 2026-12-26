@@ -253,86 +253,321 @@ const FAQ_ITEMS = [
 function HeroSlideVisual({ slideIndex }: { slideIndex: number }) {
   if (slideIndex === 0) {
     return (
-      <svg viewBox="0 0 420 185" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect width="420" height="185" fill="#070D1B" />
-        <rect x="20" y="18" width="110" height="148" rx="10" fill="#0E1B33" stroke="#274375" />
-        <rect x="34" y="34" width="58" height="10" rx="4" fill="#00D4FF" />
-        <text x="34" y="64" fill="#89B4E8" fontFamily="monospace" fontSize="8">EMAIL ORDERS</text>
-        <text x="34" y="84" fill="#89B4E8" fontFamily="monospace" fontSize="8">WHATSAPP BOT</text>
-        <text x="34" y="104" fill="#18F0B4" fontFamily="monospace" fontSize="8">GST PRINTING</text>
-        <text x="34" y="124" fill="#DCEBFF" fontFamily="monospace" fontSize="8">CAMPAIGNS</text>
-        <rect x="144" y="18" width="256" height="72" rx="10" fill="#102140" stroke="#397BFF" />
-        <text x="160" y="45" fill="#FFF" fontFamily="sans-serif" fontWeight="700" fontSize="13">MIGME — SaaS Catering</text>
-        <text x="160" y="66" fill="#89B4E8" fontFamily="monospace" fontSize="8.5">Email + WhatsApp Orders · 1-Click GST</text>
-        <rect x="144" y="98" width="122" height="68" rx="10" fill="#0D1930" stroke="#254272" />
-        <rect x="278" y="98" width="122" height="68" rx="10" fill="#0D1930" stroke="#18F0B4" />
-        <text x="158" y="124" fill="#67E8F9" fontFamily="sans-serif" fontWeight="700" fontSize="14">5000+</text>
-        <text x="158" y="144" fill="#DCEBFF" fontFamily="monospace" fontSize="8">Monthly Orders</text>
-        <text x="292" y="124" fill="#18F0B4" fontFamily="sans-serif" fontWeight="700" fontSize="14">90%</text>
-        <text x="292" y="144" fill="#B5FDE3" fontFamily="monospace" fontSize="8">Automated</text>
-      </svg>
+      <div className="ws-mini-site is-migme" aria-hidden="true">
+        <div className="ws-ms-nav">
+          <div className="ws-ms-brand">
+            <span className="ws-ms-logo-m">M</span>
+            <strong>MIGME</strong>
+          </div>
+          <div className="ws-ms-links">
+            <span>Features</span>
+            <span>WhatsApp</span>
+            <span>Bill printing</span>
+            <span>FAQ</span>
+          </div>
+          <span className="ws-ms-login">Login</span>
+        </div>
+
+        <div className="ws-ms-hero">
+          <div className="ws-ms-copy">
+            <div className="ws-ms-pills">
+              <span>✉ Email orders</span>
+              <span>💬 WhatsApp orders</span>
+            </div>
+            <h3>Every railway catering order, in one place before the train arrives.</h3>
+            <p>
+              MIGME reads vendor emails and WhatsApp order messages, turns them into clean orders, prints GST bills &amp; messages customers.
+            </p>
+            <div className="ws-ms-ctas">
+              <span className="ws-ms-cta-red">Login to your account</span>
+              <span className="ws-ms-cta-ghost">See how it works</span>
+            </div>
+            <small>Accounts are created by the MIGME team. Existing clients can log in above.</small>
+          </div>
+
+          <div className="ws-ms-dash-wrap">
+            <span className="ws-ms-float-chip top">💬 New WhatsApp order</span>
+            <div className="ws-ms-dash">
+              <div className="ws-ms-rail">
+                <i className="is-red" />
+                <i />
+                <i />
+              </div>
+              <div className="ws-ms-dash-main">
+                <div className="ws-ms-kpis">
+                  <div><small>Today&apos;s orders</small><strong>128</strong></div>
+                  <div><small>Bills printed</small><strong>96</strong></div>
+                  <div><small>WhatsApp sent</small><strong>412</strong></div>
+                </div>
+                <div className="ws-ms-table">
+                  <div className="ws-ms-thead"><span>Status</span><span>Order No</span><span>Train / Coach</span><span>Action</span></div>
+                  <div className="ws-ms-trow"><span><em>●</em> Active</span><span>57654221</span><span>04194 / B7-41</span><b>Print</b></div>
+                  <div className="ws-ms-trow"><span><em>●</em> Active</span><span>57654198</span><span>12951 / B3-41</span><b>Print</b></div>
+                  <div className="ws-ms-trow"><span><em>●</em> Active</span><span>57654175</span><span>12956 / S7-12</span><b>Print</b></div>
+                  <div className="ws-ms-trow"><span><em>●</em> Active</span><span>57654133</span><span>20961 / A1-08</span><b>Print</b></div>
+                </div>
+              </div>
+            </div>
+            <div className="ws-ms-receipt">
+              <span>GST 22 · TOTAL ₹472</span>
+              <small>Thank you. Happy journey!</small>
+            </div>
+            <span className="ws-ms-float-chip bottom">🖨 Bill printed</span>
+          </div>
+        </div>
+      </div>
     );
   }
+
   if (slideIndex === 1) {
     return (
-      <svg viewBox="0 0 420 185" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect width="420" height="185" fill="#070D1B" />
-        <rect x="18" y="16" width="384" height="50" rx="10" fill="#102140" stroke="#00D4FF" />
-        <text x="34" y="38" fill="#FFF" fontFamily="sans-serif" fontWeight="700" fontSize="12.5">Retro E-Catering · Live Order Board</text>
-        <text x="34" y="54" fill="#7DE8FF" fontFamily="monospace" fontSize="8.5">Platform Emails -&gt; Train, Coach, Seat &amp; Items Synced</text>
-        <rect x="18" y="76" width="186" height="92" rx="10" fill="#0D182E" stroke="#263D68" />
-        <text x="32" y="98" fill="#67E8F9" fontFamily="monospace" fontSize="8.5">TRN #12723 · CONFIRMED</text>
-        <rect x="32" y="108" width="150" height="8" rx="4" fill="#2563EB" />
-        <rect x="32" y="124" width="120" height="8" rx="4" fill="#1D3663" />
-        <text x="32" y="152" fill="#18F0B4" fontFamily="monospace" fontSize="8">✔ Clean CSV Ready</text>
-        <rect x="216" y="76" width="186" height="92" rx="10" fill="#0D182E" stroke="#18F0B4" />
-        <text x="230" y="98" fill="#F5B041" fontFamily="monospace" fontSize="8.5">⚑ ANOMALY REVIEW</text>
-        <rect x="230" y="108" width="140" height="8" rx="4" fill="#1F3B6D" />
-        <rect x="230" y="124" width="110" height="8" rx="4" fill="#1F3B6D" />
-        <text x="230" y="152" fill="#DCEBFF" fontFamily="monospace" fontSize="8">11,000+ Orders Saved</text>
-      </svg>
+      <div className="ws-mini-site is-retro" aria-hidden="true">
+        <div className="ws-rf-nav">
+          <div className="ws-rf-brand">
+            <span className="ws-rf-logo-r">R</span>
+            <strong>Retro Foods</strong>
+          </div>
+          <div className="ws-rf-links">
+            <span>Home</span>
+            <span>How it works</span>
+            <span>Features</span>
+            <span>FAQ</span>
+          </div>
+          <div className="ws-rf-auth">
+            <span className="ws-rf-btn-outline">Login</span>
+            <span className="ws-rf-btn-gold">Sign up</span>
+          </div>
+        </div>
+        <div className="ws-rf-gold-bar" />
+
+        <div className="ws-rf-hero">
+          <div className="ws-rf-copy">
+            <span className="ws-rf-eyebrow">Train food orders, handled</span>
+            <h3>Every Retro Foods order, on one board.</h3>
+            <p>
+              Orders reach our inbox from every platform. Retro Foods reads them, pulls out details and puts them on a live board.
+            </p>
+            <div className="ws-rf-ctas">
+              <span className="ws-rf-btn-gold">Get started</span>
+              <span className="ws-rf-btn-white">Login</span>
+            </div>
+          </div>
+
+          <div className="ws-rf-board">
+            <div className="ws-rf-board-head">
+              <strong>Orders today</strong>
+              <span>● Live</span>
+            </div>
+            <div className="ws-rf-table">
+              <div className="ws-rf-tr is-head"><span>Train</span><span>Item</span><span>Qty</span><span>Status</span></div>
+              <div className="ws-rf-tr"><span>12951</span><span>Veg Thali</span><span>2</span><span>Received</span></div>
+              <div className="ws-rf-tr"><span>22691</span><span>Chicken Biryani</span><span>1</span><span>Preparing</span></div>
+              <div className="ws-rf-tr"><span>12627</span><span>Paneer Roll</span><span>3</span><span className="is-ready">Ready</span></div>
+              <div className="ws-rf-tr"><span>16525</span><span>Masala Dosa</span><span>2</span><span>Received</span></div>
+            </div>
+            <small className="ws-rf-board-foot">New order emails appear here as they arrive.</small>
+          </div>
+        </div>
+
+        <div className="ws-rf-gold-bar" />
+        <div className="ws-rf-stats">
+          <div><strong>5000+</strong><span>Orders handled every month</span></div>
+          <div><strong>11000+</strong><span>Orders saved</span></div>
+          <div><strong>90%</strong><span>Of order entry automated</span></div>
+        </div>
+      </div>
     );
   }
+
   if (slideIndex === 2) {
     return (
-      <svg viewBox="0 0 420 185" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect width="420" height="185" fill="#070D1B" />
-        <rect x="18" y="16" width="96" height="152" rx="10" fill="#0D182E" stroke="#263D68" />
-        <text x="30" y="38" fill="#00D4FF" fontFamily="monospace" fontSize="8">SCHOOL ERP</text>
-        <rect x="28" y="50" width="76" height="18" rx="5" fill="#1D3D75" />
-        <text x="36" y="62" fill="#FFF" fontFamily="monospace" fontSize="7.5">Admissions</text>
-        <rect x="28" y="74" width="76" height="16" rx="4" fill="#13223F" />
-        <text x="36" y="85" fill="#9BB2D4" fontFamily="monospace" fontSize="7.5">Attendance</text>
-        <rect x="28" y="96" width="76" height="16" rx="4" fill="#13223F" />
-        <text x="36" y="107" fill="#9BB2D4" fontFamily="monospace" fontSize="7.5">Fee Ledger</text>
-        <rect x="28" y="118" width="76" height="16" rx="4" fill="#13223F" />
-        <text x="36" y="129" fill="#9BB2D4" fontFamily="monospace" fontSize="7.5">Report Cards</text>
-        <rect x="126" y="16" width="276" height="68" rx="10" fill="#0E1B34" stroke="#397BFF" />
-        <text x="142" y="43" fill="#FFF" fontFamily="sans-serif" fontWeight="700" fontSize="12.5">CampusPulse ERP Dashboard</text>
-        <text x="142" y="63" fill="#89B4E8" fontFamily="monospace" fontSize="8.5">Principal · Teachers · Parents · Transport</text>
-        <rect x="126" y="94" width="132" height="74" rx="10" fill="#0D182F" stroke="#233A63" />
-        <text x="142" y="122" fill="#67E8F9" fontFamily="sans-serif" fontWeight="700" fontSize="13">98.4%</text>
-        <text x="142" y="144" fill="#DCEBFF" fontFamily="monospace" fontSize="8">Daily Sync</text>
-        <rect x="270" y="94" width="132" height="74" rx="10" fill="#0D182F" stroke="#18F0B4" />
-        <text x="286" y="122" fill="#18F0B4" fontFamily="sans-serif" fontWeight="700" fontSize="13">1-Click</text>
-        <text x="286" y="144" fill="#B5FDE3" fontFamily="monospace" fontSize="8">Fee Receipts</text>
-      </svg>
+      <div className="ws-mini-site is-erp" aria-hidden="true">
+        <div className="ws-ms-nav">
+          <div className="ws-ms-brand">
+            <span className="ws-ms-logo-m" style={{ background: "#2563eb" }}>C</span>
+            <strong>CampusPulse ERP</strong>
+          </div>
+          <div className="ws-ms-links">
+            <span>Admissions</span>
+            <span>Attendance</span>
+            <span>Fees</span>
+            <span>Results</span>
+          </div>
+          <span className="ws-ms-login" style={{ background: "#2563eb" }}>Portal</span>
+        </div>
+        <div className="ws-ms-hero">
+          <div className="ws-ms-copy">
+            <div className="ws-ms-pills">
+              <span>🎓 School ERP</span>
+              <span>💳 Fee Ledger</span>
+            </div>
+            <h3>Admissions, attendance, fees &amp; parent updates synced live.</h3>
+            <p>Unified role portals for principals, teachers, transport admins &amp; parents with instant 1-click GST fee receipts.</p>
+            <div className="ws-ms-ctas">
+              <span className="ws-ms-cta-red" style={{ background: "#2563eb" }}>Open ERP Demo</span>
+              <span className="ws-ms-cta-ghost">Modules</span>
+            </div>
+          </div>
+          <div className="ws-ms-dash-wrap">
+            <div className="ws-ms-dash">
+              <div className="ws-ms-dash-main">
+                <div className="ws-ms-kpis">
+                  <div><small>Attendance</small><strong>98.4%</strong></div>
+                  <div><small>Fees Paid</small><strong>94%</strong></div>
+                  <div><small>Alerts Sent</small><strong>1,240</strong></div>
+                </div>
+                <div className="ws-ms-table">
+                  <div className="ws-ms-thead"><span>Class</span><span>Module</span><span>Sync</span><span>Action</span></div>
+                  <div className="ws-ms-trow"><span>Class 10-A</span><span>Attendance</span><span><em>●</em> Live</span><b style={{ background: "#2563eb" }}>View</b></div>
+                  <div className="ws-ms-trow"><span>Fee Desk</span><span>Term-2 Dues</span><span><em>●</em> Auto</span><b style={{ background: "#2563eb" }}>Receipt</b></div>
+                  <div className="ws-ms-trow"><span>Bus #04</span><span>Route GPS</span><span><em>●</em> Active</span><b style={{ background: "#2563eb" }}>Track</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     );
   }
+
   return (
-    <svg viewBox="0 0 420 185" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect width="420" height="185" fill="#070D1B" />
-      <path d="M108 92 H152 M248 92 H292" stroke="#00D4FF" strokeWidth="2" strokeDasharray="4 3" />
-      <rect x="18" y="54" width="90" height="76" rx="12" fill="#0F1F3C" stroke="#397BFF" />
-      <text x="63" y="88" textAnchor="middle" fill="#FFF" fontFamily="sans-serif" fontWeight="700" fontSize="10">Gmail / WA</text>
-      <text x="63" y="106" textAnchor="middle" fill="#89B4E8" fontFamily="monospace" fontSize="7.5">Webhooks</text>
-      <rect x="152" y="48" width="96" height="88" rx="12" fill="#132952" stroke="#00D4FF" />
-      <text x="200" y="86" textAnchor="middle" fill="#FFF" fontFamily="sans-serif" fontWeight="700" fontSize="10.5">AI + Queue</text>
-      <text x="200" y="106" textAnchor="middle" fill="#67E8F9" fontFamily="monospace" fontSize="7.5">AutoSync Core</text>
-      <rect x="292" y="54" width="110" height="76" rx="12" fill="#0F1F3C" stroke="#18F0B4" />
-      <text x="347" y="88" textAnchor="middle" fill="#FFF" fontFamily="sans-serif" fontWeight="700" fontSize="10">CRM + ERP</text>
-      <text x="347" y="106" textAnchor="middle" fill="#18F0B4" fontFamily="monospace" fontSize="7.5">DB + Alerts</text>
-    </svg>
+    <div className="ws-mini-site is-auto" aria-hidden="true">
+      <div className="ws-ms-nav">
+        <div className="ws-ms-brand">
+          <span className="ws-ms-logo-m" style={{ background: "#00b4e6", color: "#06141f" }}>A</span>
+          <strong>AutoSync Core</strong>
+        </div>
+        <div className="ws-ms-links">
+          <span>Webhooks</span>
+          <span>Gmail Sync</span>
+          <span>WhatsApp</span>
+          <span>Logs</span>
+        </div>
+        <span className="ws-ms-login" style={{ background: "#10b981" }}>Running</span>
+      </div>
+      <div className="ws-ms-hero">
+        <div className="ws-ms-copy">
+          <div className="ws-ms-pills">
+            <span>⚡ AI Workflows</span>
+            <span>🔗 REST + IMAP</span>
+          </div>
+          <h3>Zero-manual-entry pipelines connecting inbox, WhatsApp &amp; DB.</h3>
+          <p>Extracts orders, leads, and invoices automatically and routes verified JSON straight into PostgreSQL and Slack/WhatsApp.</p>
+          <div className="ws-ms-ctas">
+            <span className="ws-ms-cta-red" style={{ background: "#10b981", color: "#052e16" }}>Explore Flows</span>
+            <span className="ws-ms-cta-ghost">API Docs</span>
+          </div>
+        </div>
+        <div className="ws-ms-dash-wrap">
+          <div className="ws-ms-dash">
+            <div className="ws-ms-dash-main">
+              <div className="ws-ms-kpis">
+                <div><small>Webhooks/day</small><strong>8,420</strong></div>
+                <div><small>Success Rate</small><strong>99.8%</strong></div>
+                <div><small>Avg Latency</small><strong>140ms</strong></div>
+              </div>
+              <div className="ws-ms-table">
+                <div className="ws-ms-thead"><span>Source</span><span>Pipeline</span><span>State</span><span>Target</span></div>
+                <div className="ws-ms-trow"><span>Gmail IMAP</span><span>Order Parser</span><span><em>●</em> OK</span><b style={{ background: "#10b981", color: "#052e16" }}>Neon DB</b></div>
+                <div className="ws-ms-trow"><span>WhatsApp API</span><span>Bulk Alert</span><span><em>●</em> Sent</span><b style={{ background: "#10b981", color: "#052e16" }}>CRM</b></div>
+                <div className="ws-ms-trow"><span>Resend Hook</span><span>Bounce Guard</span><span><em>●</em> OK</span><b style={{ background: "#10b981", color: "#052e16" }}>Logs</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function HeroMobileVisual({ slideIndex }: { slideIndex: number }) {
+  if (slideIndex === 0) {
+    return (
+      <div className="ws-pm is-migme">
+        <div className="ws-pm-nav">
+          <span className="ws-pm-m">M</span>
+          <strong>MIGME</strong>
+          <span className="ws-pm-m-login">Login</span>
+        </div>
+        <div className="ws-pm-pills">
+          <span>Email orders</span>
+          <span>WhatsApp</span>
+        </div>
+        <strong>Every railway catering order, in one place.</strong>
+        <span className="ws-pm-btn-red">Login to your account</span>
+        <span className="ws-pm-btn-outline">See how it works</span>
+        <div className="ws-pm-card">
+          <span className="ws-pm-chip">💬 New WhatsApp order</span>
+          <div className="ws-pm-kpis">
+            <div><small>Today</small><b>128</b></div>
+            <div><small>Bills</small><b>96</b></div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (slideIndex === 1) {
+    return (
+      <div className="ws-pm is-retro">
+        <div className="ws-pm-r-nav">
+          <div className="ws-pm-r-brand"><span className="ws-pm-r-dot">R</span><b>Retro Foods</b></div>
+          <span className="ws-pm-r-sign">Sign up</span>
+        </div>
+        <div className="ws-pm-r-hero">
+          <span className="ws-pm-r-eye">Train food orders</span>
+          <strong>Every Retro Foods order, on one board.</strong>
+          <div className="ws-pm-r-btns">
+            <span className="is-gold">Get started</span>
+            <span className="is-white">Login</span>
+          </div>
+          <div className="ws-pm-r-board">
+            <div className="ws-pm-r-bh"><span>Orders today</span><b>● Live</b></div>
+            <div className="ws-pm-r-row"><span>12951</span><span>Veg Thali</span><span>Recvd</span></div>
+            <div className="ws-pm-r-row"><span>12627</span><span>Paneer Roll</span><span className="is-green">Ready</span></div>
+            <div className="ws-pm-r-row"><span>16525</span><span>Masala Dosa</span><span>Recvd</span></div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (slideIndex === 2) {
+    return (
+      <div className="ws-pm is-migme">
+        <div className="ws-pm-nav">
+          <span className="ws-pm-m" style={{ background: "#2563eb" }}>C</span>
+          <strong>CampusPulse</strong>
+          <span className="ws-pm-m-login" style={{ background: "#2563eb" }}>ERP</span>
+        </div>
+        <strong>School ERP synced across classes &amp; fee desks.</strong>
+        <span className="ws-pm-btn-red" style={{ background: "#2563eb" }}>Open Portal</span>
+        <div className="ws-pm-card">
+          <div className="ws-pm-kpis">
+            <div><small>Attendance</small><b>98.4%</b></div>
+            <div><small>Receipts</small><b>1-Click</b></div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="ws-pm is-migme">
+      <div className="ws-pm-nav">
+        <span className="ws-pm-m" style={{ background: "#10b981", color: "#052e16" }}>A</span>
+        <strong>AutoSync</strong>
+        <span className="ws-pm-m-login" style={{ background: "#10b981", color: "#052e16" }}>Live</span>
+      </div>
+      <strong>Gmail, WhatsApp &amp; webhooks in real-time sync.</strong>
+      <span className="ws-pm-btn-red" style={{ background: "#10b981", color: "#052e16" }}>Explore Flows</span>
+      <div className="ws-pm-card">
+        <div className="ws-pm-kpis">
+          <div><small>Events</small><b>8,420</b></div>
+          <div><small>Success</small><b>99.8%</b></div>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -465,28 +700,14 @@ export function HomeExperience({
                       <div className="ws-browser-url">{slide.url}</div>
                       <span className="ws-live-badge">● LIVE</span>
                     </div>
-                    <div className="ws-browser-viewport">
-                      <div>
-                        <div className="ws-viewport-top">
-                          <span className="ws-viewport-tag">{slide.tag}</span>
-                          <span className="ws-mono-muted">0{activeSlide + 1} / 04</span>
-                        </div>
-                        <h2 className="ws-viewport-title">{slide.title}</h2>
-                        <p className="ws-viewport-desc">{slide.desc}</p>
-                      </div>
-                      <div className="ws-hero-visual-canvas">
-                        <HeroSlideVisual slideIndex={activeSlide} />
-                      </div>
+                    <div className="ws-browser-viewport is-real-preview">
+                      <HeroSlideVisual slideIndex={activeSlide} />
                     </div>
                   </div>
 
                   <div className="ws-phone-overlay" aria-hidden="true">
                     <div className="ws-phone-notch" />
-                    <div className="ws-phone-screen">
-                      <span>MOBILE VIEW</span>
-                      <strong>{slide.phone}</strong>
-                      <small>Adaptive responsive UI</small>
-                    </div>
+                    <HeroMobileVisual slideIndex={activeSlide} />
                   </div>
 
                   <div className="ws-showcase-controls">
