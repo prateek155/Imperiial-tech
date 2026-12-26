@@ -146,7 +146,6 @@ export function SiteHeader({
               onClick={(event) => handleTopLinkClick("/", event)}
             >
               <BrandMark />
-              <span className="brand-name">imperiial<span>.tech</span></span>
             </Link>
           </div>
 
@@ -217,16 +216,6 @@ export function SiteHeader({
         </nav>
 
         <div className="nav-actions">
-          <Link
-            className="ws-header-hub-pill"
-            href="/startup-hub"
-            target="_blank"
-            rel="noreferrer noopener"
-            onClick={closeAll}
-          >
-            <span className="ws-cyan-dot" aria-hidden="true" />
-            <span>Startup Hub</span>
-          </Link>
           <button
             className="ws-header-primary-cta"
             type="button"
