@@ -1343,7 +1343,13 @@ a.admin-nav-item:hover { background: #121e2e; color: #e3ebf7; }
 .admin-nav-group-toggle:hover { color: #b7c8de; }
 .admin-topbar-pill { display: inline-flex; align-items: center; padding: .35rem .58rem; border: 1px solid #293c57; border-radius: 5px; background: #101a29; color: #9ec2ea; font-size: .63rem; font-weight: 590; white-space: nowrap; }
 .admin-topbar-pill:hover { border-color: #4b7bb5; color: #e2eeff; }
-.admin-overview-widgets { margin-top: 1.15rem; }
+.admin-overview-widgets { margin-top: 1.15rem; align-items: stretch; }
+.admin-overview-widgets > .cms-panel { height: 360px; display: flex; flex-direction: column; overflow: hidden; }
+.admin-overview-widgets .cms-panel-heading { flex-shrink: 0; }
+.admin-overview-widgets .cms-recent-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: .55rem; scrollbar-width: none; -ms-overflow-style: none; }
+.admin-overview-widgets .cms-recent-list::-webkit-scrollbar { display: none; }
+.admin-overview-widgets .cms-recent-list li { flex-shrink: 0; }
+.admin-overview-widgets .cms-empty { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .admin-module-preview a { display: flex; align-items: center; gap: .55rem; padding: .75rem; border: 1px solid #263951; border-radius: 5px; background: rgb(10 19 31 / 58%); color: #a8bad1; font-size: .68rem; transition: border-color 150ms ease, color 150ms ease; }
 .admin-module-preview a:hover { border-color: #4c7eb7; color: #e7f1ff; }
 .admin-module-preview a svg { flex: 0 0 auto; color: #7fb4f7; }
