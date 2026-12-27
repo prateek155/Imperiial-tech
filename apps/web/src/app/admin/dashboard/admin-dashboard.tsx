@@ -326,6 +326,13 @@ export function AdminDashboard({
         </nav>
 
         <div className="admin-sidebar-bottom">
+          <div className="admin-sidebar-profile">
+            <span className="admin-avatar">{initials}</span>
+            <span className="admin-profile-copy">
+              <strong>{displayName}</strong>
+              <small>{roleLabels[profile.roles[0] ?? ""] ?? "Administrator"} · Secure</small>
+            </span>
+          </div>
           <div className="admin-sidebar-note">
             <span className="admin-sidebar-note-icon"><Boxes aria-hidden="true" size={16} /></span>
             <span><strong>Unified Control</strong><small>Corporate + Startup Hub</small></span>
@@ -337,32 +344,11 @@ export function AdminDashboard({
       </aside>
 
       <div className="admin-main-column">
-        <header className="admin-topbar">
-          <button className="admin-mobile-menu" aria-label="Open navigation" onClick={() => setMobileOpen(true)} type="button"><Menu aria-hidden="true" size={20} /></button>
-          <div className="admin-breadcrumbs" aria-label="Breadcrumb">
-            <span>Control Center</span><ChevronRight aria-hidden="true" size={14} /><strong>{pageTitle}</strong>
-          </div>
-          <div className="admin-topbar-actions">
-            {(() => {
-              const publicBase =
-                process.env.NEXT_PUBLIC_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-                (isDedicatedAdminHost ? "https://imperiialco.tech" : "");
-              return (
-                <>
-                  <Link className="admin-topbar-pill" href={publicBase ? `${publicBase}/` : "/"} target="_blank" rel="noreferrer">Corporate site ↗</Link>
-                  <Link className="admin-topbar-pill" href={publicBase ? `${publicBase}/startup-hub/explore` : "/startup-hub/explore"} target="_blank" rel="noreferrer">3D City ↗</Link>
-                </>
-              );
-            })()}
-            <span className="admin-secure-indicator"><span aria-hidden="true" /> Secure session</span>
-            <div className="admin-profile-button" aria-label={`Signed in as ${displayName}`}>
-              <span className="admin-avatar">{initials}</span>
-              <span className="admin-profile-copy"><strong>{displayName}</strong><small>{roleLabels[profile.roles[0] ?? ""] ?? "Administrator"}</small></span>
-            </div>
-          </div>
-        </header>
+        <button className="admin-mobile-menu admin-mobile-drawer-trigger" aria-label="Open navigation" onClick={() => setMobileOpen(true)} type="button">
+          <Menu aria-hidden="true" size={20} />
+        </button>
 
-        <main className="admin-dashboard-content">
+        <main className="admin-dashboard-content" aria-label={pageTitle}>
           {!children && <>
           <div className="admin-page-heading">
             <div>
@@ -370,7 +356,20 @@ export function AdminDashboard({
               <h1>Overview Dashboard</h1>
               <p>Welcome back, {displayName}. Manage Imperiial.tech corporate content and the Startup Hub city from one place.</p>
             </div>
-            <div className="admin-date-chip"><Activity aria-hidden="true" size={15} /> Live database metrics</div>
+            <div className="admin-overview-heading-right">
+              {(() => {
+                const publicBase =
+                  process.env.NEXT_PUBLIC_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
+                  (isDedicatedAdminHost ? "https://imperiialco.tech" : "");
+                return (
+                  <div className="admin-overview-quicklinks">
+                    <Link className="admin-topbar-pill" href={publicBase ? `${publicBase}/` : "/"} target="_blank" rel="noreferrer">Corporate site ↗</Link>
+                    <Link className="admin-topbar-pill" href={publicBase ? `${publicBase}/startup-hub/explore` : "/startup-hub/explore"} target="_blank" rel="noreferrer">3D City ↗</Link>
+                  </div>
+                );
+              })()}
+              <div className="admin-date-chip"><Activity aria-hidden="true" size={15} /> Live database metrics</div>
+            </div>
           </div>
 
           {logoutError && <p className="admin-inline-error" role="alert">{logoutError}</p>}
