@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import type { Auth } from "firebase/auth";
 import { BrandMark } from "@/components/brand-logo";
+import { useIsAdminPortalHost } from "@/components/use-is-admin-host";
 import { getAdminFirebaseAuth } from "@/lib/firebase-client";
 
 type ApiError = { success?: false; error?: { message?: string } };
@@ -35,6 +36,7 @@ export function AdminLoginForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [resetMessage, setResetMessage] = useState("");
+  const isDedicatedAdminPortal = useIsAdminPortalHost();
 
   async function handlePasswordReset() {
     const cleanEmail = email.trim();
@@ -104,7 +106,7 @@ export function AdminLoginForm() {
       <div className="admin-login-orbit admin-login-orbit-one" aria-hidden="true" />
       <div className="admin-login-orbit admin-login-orbit-two" aria-hidden="true" />
       <div className="admin-login-wrap">
-        <Link className="admin-brand" href="/" aria-label="Back to Imperiial.tech home">
+        <Link className="admin-brand" href="/admin/login" aria-label="Imperiial Control Center">
           <BrandMark className="admin-brand-mark" size={24} />
           <span>imperiial<span>.tech</span></span>
         </Link>
@@ -180,9 +182,11 @@ export function AdminLoginForm() {
           </div>
         </div>
 
-        <Link className="admin-back-link" href="/">
-          <ArrowLeft aria-hidden="true" size={14} /> Back to Imperiial.tech
-        </Link>
+        {!isDedicatedAdminPortal && (
+          <Link className="admin-back-link" href="/">
+            <ArrowLeft aria-hidden="true" size={14} /> Back to Imperiial.tech
+          </Link>
+        )}
       </div>
       <p className="admin-login-footer">© {new Date().getFullYear()} Imperiial.tech · Authorized personnel only</p>
     </section>

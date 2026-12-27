@@ -13,6 +13,7 @@ import type { ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { BrandMark } from "@/components/brand-logo";
+import { useIsAdminPortalHost } from "@/components/use-is-admin-host";
 import { adminRequest } from "../admin-client";
 
 type AdminProfile = {
@@ -175,6 +176,7 @@ export function AdminDashboard({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
+  const isDedicatedAdminHost = useIsAdminPortalHost();
 
   useEffect(() => {
     let active = true;
@@ -279,7 +281,7 @@ export function AdminDashboard({
       {mobileOpen && <button className="admin-sidebar-backdrop" aria-label="Close navigation" onClick={() => setMobileOpen(false)} type="button" />}
       <aside className={mobileOpen ? "admin-sidebar is-open" : "admin-sidebar"}>
         <div className="admin-sidebar-brand-row">
-          <Link className="admin-brand admin-sidebar-brand" href="/" aria-label="Imperiial.tech home">
+          <Link className="admin-brand admin-sidebar-brand" href="/admin/dashboard" aria-label="Imperiial Control Center">
             <BrandMark className="admin-brand-mark" size={20} />
             <span>imperiial<span>.tech</span></span>
           </Link>
@@ -340,8 +342,17 @@ export function AdminDashboard({
             <span>Control Center</span><ChevronRight aria-hidden="true" size={14} /><strong>{pageTitle}</strong>
           </div>
           <div className="admin-topbar-actions">
-            <Link className="admin-topbar-pill" href="/" target="_blank" rel="noreferrer">Corporate site ↗</Link>
-            <Link className="admin-topbar-pill" href="/startup-hub/explore" target="_blank" rel="noreferrer">3D City ↗</Link>
+            {(() => {
+              const publicBase =
+                process.env.NEXT_PUBLIC_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
+                (isDedicatedAdminHost ? "https://imperiialco.tech" : "");
+              return (
+                <>
+                  <Link className="admin-topbar-pill" href={publicBase ? `${publicBase}/` : "/"} target="_blank" rel="noreferrer">Corporate site ↗</Link>
+                  <Link className="admin-topbar-pill" href={publicBase ? `${publicBase}/startup-hub/explore` : "/startup-hub/explore"} target="_blank" rel="noreferrer">3D City ↗</Link>
+                </>
+              );
+            })()}
             <span className="admin-secure-indicator"><span aria-hidden="true" /> Secure session</span>
             <div className="admin-profile-button" aria-label={`Signed in as ${displayName}`}>
               <span className="admin-avatar">{initials}</span>
