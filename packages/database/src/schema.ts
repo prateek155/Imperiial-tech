@@ -498,3 +498,16 @@ export const cityPlotHistory = pgTable("city_plot_history", {
   index("city_plot_history_plot_created_idx").on(table.plotId, table.createdAt),
   index("city_plot_history_startup_idx").on(table.startupId),
 ]);
+
+export const leads = pgTable("leads", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  name: varchar("name", { length: 160 }).notNull(),
+  phone: varchar("phone", { length: 40 }).notNull().default(""),
+  email: varchar("email", { length: 320 }).notNull().default(""),
+  category: varchar("category", { length: 120 }).notNull().default("General"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+}, (table) => [
+  index("leads_category_created_idx").on(table.category, table.createdAt),
+  index("leads_created_idx").on(table.createdAt),
+]);

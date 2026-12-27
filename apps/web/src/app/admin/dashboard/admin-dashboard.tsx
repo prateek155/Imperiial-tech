@@ -4,7 +4,7 @@ import type { AdminPermissionKey } from "@imperiial/types";
 import {
   Activity, Bell, BookOpen, Boxes, BriefcaseBusiness, Building2, ChevronDown,
   ChevronRight, CircleHelp, FileText, Globe2, GraduationCap, Image, KeyRound, Layers, LayoutDashboard,
-  LogOut, Mail, MapPin, Menu, Package, Palette, PanelsTopLeft, Rocket, Route,
+  LogOut, Mail, MapPin, Menu, Package, Palette, PanelsTopLeft, Phone, Rocket, Route,
   ScrollText, Settings2, Shield, ShieldCheck, Sparkles, UserCheck, Users, X,
   type LucideIcon,
 } from "lucide-react";
@@ -87,6 +87,7 @@ const navigationGroups: NavGroup[] = [
       { label: "SEO Management", icon: Settings2, permission: "seo.manage", href: "/admin/website/seo" },
       { label: "Contact Inquiries", icon: Mail, permission: "inquiries.read", href: "/admin/website/inquiries" },
       { label: "Programs & Hiring", icon: GraduationCap, permission: "website.read", href: "/admin/website/programs" },
+      { label: "Leads Directory", icon: Phone, permission: "inquiries.read", href: "/admin/website/leads" },
     ],
   },
   {
